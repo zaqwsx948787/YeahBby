@@ -291,9 +291,14 @@
   <!-- ==================== 頂部綜藝節目橫幅 ==================== -->
   <header class="border-b-3 border-zinc-900 bg-white sticky top-0 z-30 transition-colors">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- 節目 LOGO 貼紙（YeahBby 圓潤加厚霓虹 YB 標誌，亮色純白底／深色純黑底自動切換） -->
-      <div class="flex items-center gap-2.5">
-        <div id="brandLogoFrame" class="w-11 h-11 rounded-xl bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] flex items-center justify-center overflow-hidden shrink-0 select-none transition-colors">
+      <!-- 節目 LOGO 貼紙（點擊可隨時返回首頁大廳） -->
+      <button
+        type="button"
+        onclick="goHomeFromLogo()"
+        class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
+        title="回到首頁大廳"
+      >
+        <div id="brandLogoFrame" class="w-11 h-11 rounded-xl bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:translate-y-0.5 flex items-center justify-center overflow-hidden shrink-0 select-none transition-all">
           <svg viewBox="0 0 512 512" class="w-full h-full block" aria-label="YeahBby YB Logo">
             <defs>
               <filter id="ybNeonGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -355,14 +360,14 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-black tracking-tight text-zinc-900 flex items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-zinc-900 flex items-center gap-2 group-hover:underline decoration-2 underline-offset-4">
             <span>他是滿分人</span>
-            <span id="headerModeBadge" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-sky-300 border-2 border-zinc-900 text-zinc-900">
+            <span id="headerModeBadge" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-sky-300 border-2 border-zinc-900 text-zinc-900 no-underline">
               線上＋線下雙模式
             </span>
           </h1>
         </div>
-      </div>
+      </button>
 
       <!-- 右側工具列：連線指示 + 房號通行證 + 線下退出按鈕 + 音效 + 亮深色切換 -->
       <div class="flex items-center gap-2">
@@ -936,8 +941,7 @@
 
     // =========================================================================
     // 【免費獨立上架設定區】
-    // 將檔案下載成 index.html 放到 Netlify / Vercel 上架時，請把你的 Firebase 設定貼在下方：
-    // 範例：const MY_FIREBASE_CONFIG = { apiKey: "AIzaSy...", authDomain: "...", projectId: "..." };
+    // 將檔案下載成 index.html 放到 GitHub Pages / Vercel 上架時，請把你的 Firebase 設定貼在下方：
     // =========================================================================
     const MY_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCKNOiuNeSc10rbB1gKyF3T2CK2dD5P7eE",
@@ -994,6 +998,28 @@
     let soundEnabled = true;
     let isDarkTheme = false;
     const THEME_STORAGE_KEY = 'he_is_a_10_theme_v1';
+
+    // ==================== 點擊 LOGO 返回首頁大廳 ====================
+    window.goHomeFromLogo = function () {
+      const inOnlineRoom = !document.getElementById('roomView').classList.contains('hidden');
+      const inOfflineGame = !document.getElementById('offlineGameView').classList.contains('hidden');
+
+      if (inOnlineRoom) {
+        openLeaveConfirmModal();
+        return;
+      }
+
+      if (inOfflineGame) {
+        exitOfflineMode();
+        playTone(580, 'sine', 0.08, 0.12);
+        showToast('🏠 已回到首頁大廳');
+        return;
+      }
+
+      switchLobbyTab('online');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playTone(620, 'sine', 0.07, 0.1);
+    };
 
     // ==================== 主題切換 (亮色版 <-> 深色版) ====================
     function applyColorTheme(dark) {
@@ -1163,9 +1189,16 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
+        // 使用自訂 Firebase 專案時優先直接匿名登入，避免環境內建 token 與專案不符導致 custom-token-mismatch
+        const isUsingCustomConfig = Boolean(MY_FIREBASE_CONFIG && MY_FIREBASE_CONFIG.projectId);
+        if (!isUsingCustomConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
         } else {
           const cred = await signInAnonymously(auth);
           currentUser = cred.user;
