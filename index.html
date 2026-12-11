@@ -928,7 +928,7 @@
         <span>請製作人喝杯飲料，感謝！</span>
       </button>
       <span class="text-xs font-bold text-zinc-500">
-        <strong class="text-zinc-900">YeahBby Studio</strong> 原創出品・《他是滿分人》線上＋線下雙模式派對平台
+        <strong class="text-zinc-900">YeahBby Studio</strong> 出品・《他是滿分人》線上＋線下雙模式派對平台
       </span>
     </div>
   </footer>
@@ -1020,6 +1020,26 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       playTone(620, 'sine', 0.07, 0.1);
     };
+
+    // ==================== 瀏覽器上一頁 / 手機返回鍵安全攔截 ====================
+    function pushViewHistoryState(viewName) {
+      try {
+        window.history.pushState({ yeahbbyView: viewName }, '', window.location.href);
+      } catch (e) {}
+    }
+
+    window.addEventListener('popstate', function () {
+      const inOnlineRoom = !document.getElementById('roomView').classList.contains('hidden');
+      const inOfflineGame = !document.getElementById('offlineGameView').classList.contains('hidden');
+
+      if (inOnlineRoom) {
+        pushViewHistoryState('room');
+        openLeaveConfirmModal();
+      } else if (inOfflineGame) {
+        exitOfflineMode();
+        showToast('🏠 已返回首頁大廳');
+      }
+    });
 
     // ==================== 主題切換 (亮色版 <-> 深色版) ====================
     function applyColorTheme(dark) {
@@ -1451,6 +1471,7 @@
       currentRoomCode = code;
       lastAnimatedSpinId = null;
       localSelectedGuess = null;
+      pushViewHistoryState('room');
 
       document.getElementById('lobbyView').classList.add('hidden');
       document.getElementById('roomView').classList.remove('hidden');
@@ -2623,6 +2644,7 @@
       offlineState.isSpinning = false;
       offlineState.turn = null;
       offlineState.selectedGuess = null;
+      pushViewHistoryState('offline');
 
       document.getElementById('lobbyView').classList.add('hidden');
       document.getElementById('roomView').classList.add('hidden');
