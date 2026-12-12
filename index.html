@@ -370,10 +370,10 @@
       </button>
 
       <!-- 右側工具列：連線指示 + 房號通行證 + 線下退出按鈕 + 音效 + 亮深色切換 -->
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <!-- 連線狀態小貼紙 -->
-        <div id="connectionBadge" class="px-2.5 py-1 rounded-xl bg-zinc-100 border-2 border-zinc-900 text-[11px] font-black text-zinc-700 flex items-center gap-1.5">
-          <span id="connDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <div id="connectionBadge" class="px-2.5 py-1 rounded-xl bg-zinc-100 border-2 border-zinc-900 text-[11px] font-black text-zinc-700 flex items-center gap-1.5 whitespace-nowrap">
+          <span id="connDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
           <span id="connText">連線中</span>
         </div>
 
@@ -382,7 +382,7 @@
           <button
             type="button"
             onclick="copyRoomCodeAndLink()"
-            class="px-3 py-1 rounded-xl bg-yellow-300 hover:bg-yellow-200 brutal-btn text-xs font-black text-zinc-900 flex items-center gap-1.5 cursor-pointer"
+            class="px-2.5 sm:px-3 py-1 rounded-xl bg-yellow-300 hover:bg-yellow-200 brutal-btn text-xs font-black text-zinc-900 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             title="點擊複製房號與分享連結"
           >
             <span>🎟️ 房號：</span>
@@ -393,7 +393,7 @@
           <button
             type="button"
             onclick="openLeaveConfirmModal()"
-            class="px-2.5 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer"
+            class="px-2.5 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer whitespace-nowrap"
             title="離開目前房間"
           >
             退出
@@ -405,7 +405,7 @@
           <button
             type="button"
             onclick="exitOfflineMode()"
-            class="px-3 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer"
+            class="px-3 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer whitespace-nowrap"
           >
             ⬅️ 切換模式
           </button>
@@ -1724,12 +1724,16 @@
 
     window.submitGuessAndReveal = async function () {
       if (!currentUser || !currentRoomCode || !currentRoomData || !currentRoomData.currentTurn) return;
+      const turn = currentRoomData.currentTurn;
+      if (turn.guesserUid !== currentUser.uid) {
+        showToast('⚠️ 只有本回合猜題者本人可以提交分數喔！');
+        return;
+      }
       if (localSelectedGuess === null) {
         showToast('⚠️ 請先點選 1～10 的猜測分數！');
         return;
       }
 
-      const turn = currentRoomData.currentTurn;
       const guesserUid = turn.guesserUid;
       const guesserPlayer = currentRoomData.players?.[guesserUid];
       const diff = Math.abs(turn.rank - localSelectedGuess);
@@ -2182,17 +2186,17 @@
             </div>
 
             <!-- 自動隱蔽撲克牌舞台：當事人看牌背、其他人看牌面 -->
-            <div class="w-48 h-68 sm:w-56 sm:h-80 mx-auto perspective-stage select-none">
+            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
               <div class="w-full h-full deal-animate ${isIAmGuesser ? '' : 'poker-card-flipped'}">
                 <div class="poker-card-inner">
                   <!-- 牌背（當事人自己的螢幕顯示這面） -->
                   <div class="poker-card-face poker-card-back p-3 flex items-center justify-center">
-                    <div class="poker-card-back-inner w-full h-full rounded-xl p-4 flex flex-col items-center justify-center text-center">
-                      <div class="w-16 h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-3xl mb-3">
+                    <div class="poker-card-back-inner w-full h-full rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center">
+                      <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-2xl sm:text-3xl mb-2.5">
                         🙈
                       </div>
-                      <span class="text-base font-black text-yellow-300">你的盲抽牌已隱藏</span>
-                      <span class="text-xs font-bold text-zinc-300 mt-1.5 leading-relaxed">
+                      <span class="text-sm sm:text-base font-black text-yellow-300">你的盲抽牌已隱藏</span>
+                      <span class="text-[11px] sm:text-xs font-bold text-zinc-300 mt-1.5 leading-relaxed">
                         其他玩家的螢幕都看得到點數<br/>聽完描述後在下方選幾分！
                       </span>
                     </div>
@@ -2206,12 +2210,12 @@
               </div>
             </div>
 
-            <!-- 猜分操作區 -->
+            <!-- 猜分操作區：僅限猜題者本人可以點選數字與提交 -->
             ${isIAmGuesser ? `
               <div class="p-4 sm:p-5 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-3">
                 <div class="flex items-center justify-between text-xs font-black text-zinc-900">
                   <span>🤔 聽完大家的描述，你猜這張牌是幾分？</span>
-                  <span class="text-rose-600">${localSelectedGuess ? `已選：${localSelectedGuess} 分` : '請點選分數'}</span>
+                  <span class="text-rose-600 shrink-0 ml-2">${localSelectedGuess ? `已選：${localSelectedGuess} 分` : '請點選分數'}</span>
                 </div>
                 <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
                   ${guessButtonsHTML}
@@ -2225,20 +2229,13 @@
                 </button>
               </div>
             ` : `
-              <div class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-3 text-center">
-                <p class="text-xs font-bold text-zinc-700">
-                  等待【${safeGuesserName}】在他的螢幕提交猜測分數（若他在語音喊出答案，你也可代為點選揭曉）：
-                </p>
-                <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                  ${guessButtonsHTML}
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 text-center space-y-1.5">
+                <div class="text-sm sm:text-base font-black text-zinc-900">
+                  ⏳ 等待【${safeGuesserName}】輸入猜測分數...
                 </div>
-                <button
-                  type="button"
-                  onclick="submitGuessAndReveal()"
-                  class="w-full py-3 px-4 rounded-xl brutal-btn bg-amber-300 hover:bg-amber-200 text-zinc-900 font-black text-xs sm:text-sm cursor-pointer"
-                >
-                  🎉 代【${safeGuesserName}】鎖定分數並揭曉
-                </button>
+                <p class="text-xs font-bold text-zinc-500">
+                  請大家輪流描述這個「${subjectText}」的缺點，等他聽完並在自己手機上鎖定分數後就會全體揭曉！
+                </p>
               </div>
             `}
           </div>
@@ -2267,7 +2264,7 @@
             </div>
 
             <!-- 揭曉翻開的撲克牌 -->
-            <div class="w-48 h-68 sm:w-56 sm:h-80 mx-auto perspective-stage select-none">
+            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
               <div class="w-full h-full poker-card-flipped ${isExact ? 'exact-hit-pulse' : ''}">
                 <div class="poker-card-inner">
                   <div class="poker-card-face poker-card-back"></div>
@@ -3044,14 +3041,14 @@
 
             ${bannerHTML}
 
-            <div class="w-48 h-68 sm:w-56 sm:h-80 mx-auto perspective-stage select-none">
+            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
               <div class="w-full h-full deal-animate ${showFront ? 'poker-card-flipped' : ''}">
                 <div class="poker-card-inner">
                   <div class="poker-card-face poker-card-back p-3 flex items-center justify-center">
-                    <div class="poker-card-back-inner w-full h-full rounded-xl p-4 flex flex-col items-center justify-center text-center">
-                      <div class="w-16 h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-3xl mb-3">🙈</div>
-                      <span class="text-base font-black text-yellow-300">【${safeName}】的盲抽牌</span>
-                      <span class="text-xs font-bold text-zinc-300 mt-1.5">蓋牌狀態・防偷看保護中</span>
+                    <div class="poker-card-back-inner w-full h-full rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center">
+                      <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-2xl sm:text-3xl mb-2.5">🙈</div>
+                      <span class="text-sm sm:text-base font-black text-yellow-300">【${safeName}】的盲抽牌</span>
+                      <span class="text-[11px] sm:text-xs font-bold text-zinc-300 mt-1.5">蓋牌狀態・防偷看保護中</span>
                     </div>
                   </div>
                   <div class="poker-card-face poker-card-front">
@@ -3078,7 +3075,7 @@
             </span>
             <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">【${safeName}】的牌面結果</h3>
 
-            <div class="w-48 h-68 sm:w-56 sm:h-80 mx-auto perspective-stage select-none">
+            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
               <div class="w-full h-full poker-card-flipped ${isExact ? 'exact-hit-pulse' : ''}">
                 <div class="poker-card-inner">
                   <div class="poker-card-face poker-card-back"></div>
