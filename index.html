@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>他是滿分人 - 多人線上派對平台</title>
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23fde047' stroke='%2318181b' stroke-width='8'/%3E%3Ctext x='50' y='64' font-size='42' font-weight='900' text-anchor='middle' fill='%2318181b' font-family='sans-serif'%3E10%3C/text%3E%3C/svg%3E" />
+  <title>他是滿分人 - YeahBby Studio 線上線下雙模式派對遊戲</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='22' fill='%23fde047' stroke='%2318181b' stroke-width='8'/%3E%3Ctext x='50' y='64' font-size='48' text-anchor='middle'%3E10%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
-    /* ==================== 復古綜藝大字報 × 粗框高對比撞色風 ==================== */
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: #fbf7ef;
@@ -25,14 +24,12 @@
       font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
     }
 
-    /* 粗黑實線與硬陰影卡片 */
     .brutal-box {
       background-color: #ffffff;
       border: 3px solid #18181b;
       box-shadow: 6px 6px 0px #18181b;
     }
 
-    /* 互動按鈕按壓立體感 */
     .brutal-btn {
       border: 2.5px solid #18181b;
       box-shadow: 4px 4px 0px #18181b;
@@ -50,116 +47,11 @@
     }
 
     .brutal-btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
-    /* 幸運轉盤外框 */
-    .wheel-frame {
-      border: 4px solid #18181b;
-      box-shadow: 8px 8px 0px #18181b;
-    }
-
-    /* 3D 撲克牌舞台 */
-    .perspective-stage {
-      perspective: 1400px;
-    }
-
-    .poker-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform-style: preserve-3d;
-    }
-
-    .poker-card-flipped .poker-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .poker-card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.25rem;
-    }
-
-    /* 撲克牌背面：雙色幾何菱格牌背 */
-    .poker-card-back {
-      background-color: #18181b;
-      border: 4px solid #18181b;
-      box-shadow: 8px 8px 0px #fb7185;
-      background-image:
-        repeating-linear-gradient(45deg, rgba(253, 224, 71, 0.14) 0, rgba(253, 224, 71, 0.14) 6px, transparent 6px, transparent 14px),
-        repeating-linear-gradient(-45deg, rgba(56, 189, 248, 0.14) 0, rgba(56, 189, 248, 0.14) 6px, transparent 6px, transparent 14px);
-    }
-
-    .poker-card-back-inner {
-      background-color: #18181b;
-      border: 2.5px solid #fde047;
-    }
-
-    /* 撲克牌正面：標準象牙白卡面與標準花色點數陣列 (Pip Layout) */
-    .poker-card-front {
-      background-color: #ffffff;
-      transform: rotateY(180deg);
-      border: 4px solid #18181b;
-      box-shadow: 8px 8px 0px #18181b;
-      user-select: none;
-    }
-
-    .pip-grid {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-
-    .pip-symbol {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      font-size: 1.55rem;
-      line-height: 1;
-      font-weight: 900;
-    }
-
-    @media (min-width: 640px) {
-      .pip-symbol {
-        font-size: 1.85rem;
-      }
-    }
-
-    .pip-symbol.pip-invert {
-      transform: translate(-50%, -50%) rotate(180deg);
-    }
-
-    .pip-symbol.pip-ace {
-      font-size: 4.5rem;
-    }
-
-    /* 抽牌進場彈跳 */
-    @keyframes dealPop {
-      0% { transform: scale(0.9) translateY(10px); opacity: 0.7; }
-      65% { transform: scale(1.03) translateY(-2px); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-
-    .deal-animate {
-      animation: dealPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* 神準猜中彈跳特效 */
-    @keyframes exactHitBounce {
-      0%, 100% { transform: scale(1); }
-      35% { transform: scale(1.06) rotate(-2deg); }
-      70% { transform: scale(1.03) rotate(2deg); }
-    }
-
-    .exact-hit-pulse {
-      animation: exactHitBounce 0.65s ease-in-out;
-    }
-
-    /* ==================== 🌙 暗黑霓虹綜藝棚（深色模式覆寫） ==================== */
+    /* 深色模式 */
     body.dark-theme {
       background-color: #09090b;
       color: #f4f4f5;
@@ -185,57 +77,28 @@
       box-shadow: 4px 4px 0px #fb7185;
     }
 
-    body.dark-theme .brutal-btn:hover:not(:disabled) {
-      box-shadow: 5px 5px 0px #fb7185;
-    }
-
-    body.dark-theme .brutal-btn:active:not(:disabled) {
-      box-shadow: 1px 1px 0px #fb7185;
-    }
-
-    /* 深色版底紙與卡片適配 */
     body.dark-theme .bg-\[\#fbf7ef\] {
       background-color: #27272a !important;
       border-color: #52525b !important;
     }
 
-    body.dark-theme .bg-white:not(.poker-card-front) {
+    body.dark-theme .bg-white {
       background-color: #18181b !important;
       color: #f4f4f5 !important;
     }
 
-    body.dark-theme input[type="text"],
-    body.dark-theme input#nicknameInput,
-    body.dark-theme input#joinRoomCodeInput {
+    body.dark-theme input[type="text"] {
       background-color: #09090b !important;
       color: #fde047 !important;
       border-color: #fde047 !important;
-      box-shadow: 3px 3px 0px #fb7185 !important;
     }
 
-    body.dark-theme .text-zinc-900 {
-      color: #fafafa !important;
-    }
-
-    /* 保持撲克牌正面黑桃/梅花為純黑，以及深黑標籤上的白字清晰可見 */
-    body.dark-theme .poker-card-front .text-zinc-900 {
-      color: #18181b !important;
-    }
-    body.dark-theme .bg-zinc-900 .text-white {
-      color: #ffffff !important;
-    }
-
+    body.dark-theme .text-zinc-900 { color: #fafafa !important; }
     body.dark-theme .text-zinc-800,
-    body.dark-theme .text-zinc-700 {
-      color: #e4e4e7 !important;
-    }
-
+    body.dark-theme .text-zinc-700 { color: #e4e4e7 !important; }
     body.dark-theme .text-zinc-600,
-    body.dark-theme .text-zinc-500 {
-      color: #a1a1aa !important;
-    }
+    body.dark-theme .text-zinc-500 { color: #a1a1aa !important; }
 
-    /* 保留高飽和亮色按鈕與貼紙上的深色黑字對比度 */
     body.dark-theme .bg-yellow-300,
     body.dark-theme .bg-yellow-300 *,
     body.dark-theme .bg-emerald-400,
@@ -248,314 +111,123 @@
     body.dark-theme .bg-rose-400 *,
     body.dark-theme .bg-rose-300,
     body.dark-theme .bg-rose-300 *,
-    body.dark-theme .bg-pink-300,
-    body.dark-theme .bg-pink-300 *,
-    body.dark-theme .bg-amber-200,
-    body.dark-theme .bg-amber-200 *,
     body.dark-theme .bg-amber-300,
-    body.dark-theme .bg-amber-300 * {
+    body.dark-theme .bg-amber-300 *,
+    body.dark-theme .bg-amber-200,
+    body.dark-theme .bg-amber-200 * {
       color: #18181b !important;
     }
-
-    /* 深色版海報漸層微調 */
-    body.dark-theme .from-yellow-300.via-amber-200.to-rose-200 {
-      background-image: linear-gradient(135deg, #27272a 0%, #18181b 55%, #3f1d2e 100%) !important;
-    }
-    body.dark-theme .from-yellow-300.via-amber-200.to-rose-200 h2 {
-      color: #fde047 !important;
-    }
-
-    /* 深色版轉盤與撲克牌外框 */
-    body.dark-theme .wheel-frame {
-      border-color: #fde047;
-      box-shadow: 8px 8px 0px #fb7185;
-    }
-
-    body.dark-theme .poker-card-back {
-      border-color: #fde047;
-      box-shadow: 8px 8px 0px #fb7185;
-    }
-
-    body.dark-theme .poker-card-back-inner {
-      background-color: #18181b;
-      border-color: #fde047;
-    }
-
-    body.dark-theme .poker-card-front {
-      background-color: #ffffff !important;
-      border-color: #fde047;
-      box-shadow: 8px 8px 0px #fb7185;
-    }
-
-    /* 小抄卡片深色適配 */
-    body.dark-theme .bg-rose-100 { background-color: #3f1522 !important; border-color: #fb7185 !important; }
-    body.dark-theme .bg-amber-100 { background-color: #3b2810 !important; border-color: #fbbf24 !important; }
-    body.dark-theme .bg-emerald-100 { background-color: #113322 !important; border-color: #4ade80 !important; }
-    body.dark-theme .bg-sky-100 { background-color: #102a42 !important; border-color: #38bdf8 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-zinc-950">
 
-  <!-- ==================== 頂部綜藝節目橫幅 ==================== -->
+  <!-- 頂部導覽列 -->
   <header class="border-b-3 border-zinc-900 bg-white sticky top-0 z-30 transition-colors">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- 節目 LOGO 貼紙（點擊可隨時返回首頁大廳） -->
-      <button
-        type="button"
-        onclick="goHomeFromLogo()"
-        class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
-        title="回到首頁大廳"
-      >
-        <div id="brandLogoFrame" class="w-11 h-11 rounded-xl bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:translate-y-0.5 flex items-center justify-center overflow-hidden shrink-0 select-none transition-all">
-          <svg viewBox="0 0 512 512" class="w-full h-full block" aria-label="YeahBby YB Logo">
-            <defs>
-              <filter id="ybNeonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="8" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <!-- 內層細霓虹框 -->
-            <rect id="ybInnerBorder" x="22" y="22" width="468" height="468" rx="76" fill="none" stroke="#0284c7" stroke-width="6"/>
-            <!-- 放大居中 YB 雙字母 -->
-            <g transform="translate(256, 256) scale(1.52)">
-              <!-- 左上斜向圓潤 Y -->
-              <g transform="translate(-34, -22) rotate(-7)">
-                <path
-                  d="M -42 -52 Q -42 -64 -30 -64 L -18 -64 Q -10 -64 -7 -54 L 4 -20 L 15 -54 Q 18 -64 26 -64 L 38 -64 Q 50 -64 45 -52 L 20 6 L 20 50 Q 20 62 8 62 L 0 62 Q -12 62 -12 50 L -12 6 Z"
-                  fill="#0284c7"
-                  stroke="#7dd3fc"
-                  stroke-width="8.5"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  filter="url(#ybNeonGlow)"
-                />
-                <path
-                  d="M -42 -52 Q -42 -64 -30 -64 L -18 -64 Q -10 -64 -7 -54 L 4 -20 L 15 -54 Q 18 -64 26 -64 L 38 -64 Q 50 -64 45 -52 L 20 6 L 20 50 Q 20 62 8 62 L 0 62 Q -12 62 -12 50 L -12 6 Z"
-                  fill="none"
-                  stroke="#e0f2fe"
-                  stroke-width="2.5"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                />
-              </g>
-              <!-- 右下斜向圓潤 B -->
-              <g transform="translate(30, 22) rotate(-7)">
-                <path
-                  d="M -36 -50 Q -36 -64 -22 -64 L 14 -64 C 56 -64 58 -6 22 0 C 62 6 60 66 16 66 L -22 66 Q -36 66 -36 52 Z"
-                  fill="#e11d48"
-                  stroke="#fda4af"
-                  stroke-width="8.5"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  filter="url(#ybNeonGlow)"
-                />
-                <path
-                  d="M -36 -50 Q -36 -64 -22 -64 L 14 -64 C 56 -64 58 -6 22 0 C 62 6 60 66 16 66 L -22 66 Q -36 66 -36 52 Z"
-                  fill="none"
-                  stroke="#ffe4e6"
-                  stroke-width="2.5"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                />
-                <!-- B 內部上下鏤空（跟隨背景純白／純黑） -->
-                <rect id="ybHoleTop" x="-8" y="-40" width="27" height="26" rx="13" fill="#ffffff" stroke="#fda4af" stroke-width="6"/>
-                <rect id="ybHoleBot" x="-8" y="14" width="31" height="28" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="6"/>
-              </g>
-            </g>
-          </svg>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="goHomeFromLogo()" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-yellow-300 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181b] flex items-center justify-center font-num font-black text-lg text-zinc-900 shrink-0">
+          10
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-black tracking-tight text-zinc-900 flex items-center gap-2 group-hover:underline decoration-2 underline-offset-4">
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-zinc-900 flex items-center gap-2">
             <span>他是滿分人</span>
-            <span id="headerModeBadge" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-sky-300 border-2 border-zinc-900 text-zinc-900 no-underline">
-              線上＋線下雙模式
+            <span class="hidden sm:inline-block text-[11px] font-black px-2 py-0.5 rounded-md bg-yellow-300 border-2 border-zinc-900 text-zinc-900">
+              He's a 10 But...
             </span>
           </h1>
         </div>
       </button>
 
-      <!-- 右側工具列：連線指示 + 房號通行證 + 線下退出按鈕 + 音效 + 亮深色切換 -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <!-- 連線狀態小貼紙 -->
-        <div id="connectionBadge" class="px-2.5 py-1 rounded-xl bg-zinc-100 border-2 border-zinc-900 text-[11px] font-black text-zinc-700 flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" onclick="openTipsModal()" class="px-2.5 py-1 rounded-xl bg-amber-200 hover:bg-amber-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer">
+          💡 靈感小抄
+        </button>
+
+        <div id="connectionBadge" class="px-2.5 py-1 rounded-xl bg-zinc-100 border-2 border-zinc-900 text-[11px] font-black text-zinc-700 flex items-center gap-1.5">
           <span id="connDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
           <span id="connText">連線中</span>
         </div>
 
-        <!-- 線上房間通行證（入房後顯示） -->
         <div id="headerRoomControls" class="hidden flex items-center gap-1.5">
-          <button
-            type="button"
-            onclick="copyRoomCodeAndLink()"
-            class="px-2.5 sm:px-3 py-1 rounded-xl bg-yellow-300 hover:bg-yellow-200 brutal-btn text-xs font-black text-zinc-900 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            title="點擊複製房號與分享連結"
-          >
-            <span>🎟️ 房號：</span>
+          <button type="button" onclick="copyRoomCodeAndLink()" class="px-2.5 py-1 rounded-xl bg-yellow-300 hover:bg-yellow-200 brutal-btn text-xs font-black text-zinc-900 flex items-center gap-1 cursor-pointer">
+            <span>🎟️</span>
             <span id="headerRoomCode" class="font-num text-sm tracking-widest text-rose-600">----</span>
-            <span class="bg-zinc-900 text-white text-[10px] px-1.5 py-0.5 rounded">複製</span>
           </button>
-
-          <button
-            type="button"
-            onclick="openLeaveConfirmModal()"
-            class="px-2.5 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer whitespace-nowrap"
-            title="離開目前房間"
-          >
+          <button type="button" onclick="openLeaveConfirmModal()" class="px-2.5 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer">
             退出
           </button>
         </div>
 
-        <!-- 線下聚會模式返回大廳按鈕 -->
         <div id="headerOfflineControls" class="hidden flex items-center gap-1.5">
-          <button
-            type="button"
-            onclick="exitOfflineMode()"
-            class="px-3 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer whitespace-nowrap"
-          >
-            ⬅️ 切換模式
+          <button type="button" onclick="exitOfflineMode()" class="px-2.5 py-1 rounded-xl bg-rose-400 hover:bg-rose-300 brutal-btn text-xs font-black text-zinc-900 cursor-pointer">
+            ⬅️ 回大廳
           </button>
         </div>
 
-        <!-- 音效開關 -->
-        <button
-          id="soundToggleBtn"
-          type="button"
-          onclick="toggleSound()"
-          class="px-2.5 py-1 rounded-xl bg-white hover:bg-zinc-100 brutal-btn text-xs font-black text-zinc-900 flex items-center gap-1 cursor-pointer"
-          title="切換音效"
-        >
+        <button type="button" onclick="toggleSound()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-zinc-100 brutal-btn text-xs font-black text-zinc-900 cursor-pointer">
           <span id="soundIcon">🔊</span>
-          <span id="soundLabel" class="hidden md:inline">音效開</span>
         </button>
 
-        <!-- ☀️/🌙 亮深色主題自由切換按鈕 -->
-        <button
-          id="themeToggleBtn"
-          type="button"
-          onclick="toggleColorTheme()"
-          class="px-2.5 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 border-2 border-zinc-900 shadow-[3px_3px_0px_#fde047] text-xs font-black text-yellow-300 flex items-center gap-1 cursor-pointer transition"
-          title="自由切換亮色／深色模式"
-        >
+        <button id="themeToggleBtn" type="button" onclick="toggleColorTheme()" class="px-2.5 py-1 rounded-xl bg-zinc-900 border-2 border-zinc-900 shadow-[3px_3px_0px_#fde047] text-xs font-black text-yellow-300 flex items-center gap-1 cursor-pointer">
           <span id="themeIcon">🌙</span>
-          <span id="themeLabel" class="hidden sm:inline">深色版</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 畫面 1：大廳入場券（自由選擇「🌐 線上連線」或「📱 線下聚會」） ==================== -->
-  <main id="lobbyView" class="flex-grow max-w-2xl w-full mx-auto px-4 py-8 sm:py-10 flex items-center">
-    <div class="w-full space-y-6">
+  <!-- 畫面 1：大廳 -->
+  <main id="lobbyView" class="flex-grow max-w-2xl w-full mx-auto px-4 py-7 sm:py-10 flex items-center">
+    <div class="w-full space-y-5">
+      <div class="brutal-box rounded-3xl p-5 sm:p-6 bg-yellow-300 text-zinc-900">
+        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-zinc-900 text-yellow-300 text-[11px] font-black mb-1.5">
+          🔥 爆紅兩性紅旗派對遊戲
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black leading-snug">
+          他是個 10 分滿分人，但……？盲抽撲克牌、互相出地獄考題！
+        </h2>
+        <p class="text-xs sm:text-sm font-bold text-zinc-800 mt-1">
+          系統抽出 1～10 分，<strong>只有猜題者看不到分數</strong>。其他人根據分數編一個缺點，讓他猜自己到底被扣到剩幾分！
+        </p>
+      </div>
 
-      <!-- 模式切換大选项卡：🌐 線上多人連線 vs 📱 線下聚會（單機傳手機） -->
+      <!-- 模式切換 -->
       <div class="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          id="tabOnlineModeBtn"
-          onclick="switchLobbyTab('online')"
-          class="py-3.5 px-4 rounded-2xl brutal-btn bg-yellow-300 text-zinc-900 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>🌐</span> <span>線上多人連線</span>
+        <button type="button" id="tabOnlineModeBtn" onclick="switchLobbyTab('online')" class="py-3.5 px-4 rounded-2xl brutal-btn bg-sky-300 text-zinc-900 font-black text-sm sm:text-base cursor-pointer">
+          🌐 線上多人連線
         </button>
-        <button
-          type="button"
-          id="tabOfflineModeBtn"
-          onclick="switchLobbyTab('offline')"
-          class="py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>📱</span> <span>線下聚會（單機版）</span>
+        <button type="button" id="tabOfflineModeBtn" onclick="switchLobbyTab('offline')" class="py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base cursor-pointer">
+          📱 線下聚會（單機版）
         </button>
       </div>
 
-      <!-- 面板 A：🌐 線上多人連線設定卡 -->
-      <div id="onlineLobbyPanel" class="brutal-box rounded-3xl p-6 sm:p-8 space-y-6">
-        <!-- 1. 輸入自訂暱稱 -->
+      <!-- 面板 A：線上連線 -->
+      <div id="onlineLobbyPanel" class="brutal-box rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="space-y-2">
-          <label for="nicknameInput" class="block text-sm font-black text-zinc-900">
-            1️⃣ 你的玩家暱稱
-          </label>
-          <input
-            type="text"
-            id="nicknameInput"
-            placeholder="輸入大家叫你的名字（例如：阿哲、小美）"
-            maxlength="14"
-            class="w-full bg-[#fbf7ef] border-3 border-zinc-900 focus:bg-yellow-50 rounded-2xl px-4 py-3.5 text-base font-black text-zinc-900 placeholder-zinc-400 outline-none shadow-[3px_3px_0px_#18181b]"
-          />
+          <label for="nicknameInput" class="block text-sm font-black text-zinc-900">1️⃣ 輸入你的暱稱</label>
+          <input type="text" id="nicknameInput" placeholder="例如：滿分控、地獄扣分王" maxlength="14" class="w-full bg-[#fbf7ef] border-3 border-zinc-900 rounded-2xl px-4 py-3.5 text-base font-black text-zinc-900 outline-none shadow-[3px_3px_0px_#18181b]" />
         </div>
 
-        <!-- 2. 選擇出題主題偏好 -->
-        <div class="space-y-2">
-          <label class="block text-sm font-black text-zinc-900">
-            2️⃣ 輪到你猜題時，想聽哪種版本？
-          </label>
-          <div class="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              id="lobbyPrefMaleBtn"
-              onclick="setLobbyPref('male')"
-              class="py-3.5 px-4 rounded-2xl brutal-btn bg-sky-300 text-zinc-900 font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>🤵</span> <span>他是個滿分男</span>
-            </button>
-            <button
-              type="button"
-              id="lobbyPrefFemaleBtn"
-              onclick="setLobbyPref('female')"
-              class="py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-500 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>💃</span> <span>她是個滿分女</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 分隔線 -->
         <div class="border-t-2 border-dashed border-zinc-300"></div>
 
-        <!-- 3. 開新房間 或 輸入 4 碼英數房號加入 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-          <!-- 建立新房間 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 flex flex-col justify-between space-y-3">
             <div>
-              <div class="text-sm font-black text-zinc-900">🎬 我要當房主開新局</div>
-              <p class="text-xs text-zinc-600 mt-1 font-medium">
-                產生一組 4 碼英數混合房號，把房號貼給朋友就能直接連線！
-              </p>
+              <div class="text-sm font-black text-zinc-900">🎬 建立新房間</div>
+              <p class="text-xs text-zinc-600 mt-1 font-medium">產生 4 碼房號，DC 語音秒開局！</p>
             </div>
-            <button
-              type="button"
-              id="createRoomBtn"
-              onclick="handleCreateRoom()"
-              class="w-full py-3.5 px-4 rounded-xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-sm cursor-pointer"
-            >
-              ✨ 開新攝影棚（建立房間）
+            <button type="button" id="createRoomBtn" onclick="handleCreateRoom()" class="w-full py-3.5 px-4 rounded-xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-sm cursor-pointer">
+              ✨ 建立房間！
             </button>
           </div>
 
-          <!-- 加入現有房間 -->
           <form onsubmit="handleJoinRoom(event)" class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 flex flex-col justify-between space-y-3">
             <div>
-              <div class="text-sm font-black text-zinc-900">🚪 我有朋友給的房號</div>
-              <p class="text-xs text-zinc-600 mt-1 font-medium">
-                輸入 4 碼英文＋數字房號（例如 A7K9）立即進房：
-              </p>
+              <div class="text-sm font-black text-zinc-900">🚪 輸入房號加入</div>
+              <p class="text-xs text-zinc-600 mt-1 font-medium">輸入朋友的 4 碼英數房號：</p>
             </div>
             <div class="flex gap-2">
-              <input
-                type="text"
-                id="joinRoomCodeInput"
-                placeholder="A7K9"
-                maxlength="4"
-                oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
-                class="w-28 bg-white border-2 border-zinc-900 rounded-xl px-2 py-2.5 text-center font-num text-xl font-black tracking-widest text-zinc-900 placeholder-zinc-300 outline-none uppercase"
-              />
-              <button
-                type="submit"
-                id="joinRoomBtn"
-                class="flex-1 py-2.5 px-3 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-sm cursor-pointer"
-              >
+              <input type="text" id="joinRoomCodeInput" placeholder="A7K9" maxlength="4" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')" class="w-28 bg-white border-2 border-zinc-900 rounded-xl px-2 py-2.5 text-center font-num text-xl font-black tracking-widest text-zinc-900 outline-none uppercase" />
+              <button type="submit" id="joinRoomBtn" class="flex-1 py-2.5 px-3 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-sm cursor-pointer">
                 加入！
               </button>
             </div>
@@ -563,394 +235,130 @@
         </div>
       </div>
 
-      <!-- 面板 B：📱 線下聚會（面對面單機輪流傳手機版）設定卡 -->
+      <!-- 面板 B：線下聚會單機版 -->
       <div id="offlineLobbyPanel" class="hidden brutal-box rounded-3xl p-6 sm:p-8 space-y-5">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-300 border-2 border-zinc-900 text-[11px] font-black text-zinc-900 mb-1">
-              免網路・共用一支手機面對面開玩
-            </span>
-            <h3 class="text-xl font-black text-zinc-900">📱 線下聚會玩家名單</h3>
-            <p class="text-xs font-bold text-zinc-600 mt-0.5">
-              輸入現場所有人的名字（點「男／女」可切換題目版本），轉盤抽人後輪流看牌、蓋牌傳手機！
-            </p>
-          </div>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-300 border-2 border-zinc-900 text-[11px] font-black text-zinc-900 mb-1">
+            免網路・聚會傳手機版
+          </span>
+          <h3 class="text-xl font-black text-zinc-900">📱 線下聚會玩家名單（至少 2 人）</h3>
         </div>
 
-        <!-- 新增線下玩家 -->
-        <form onsubmit="addOfflinePlayer(event)" class="flex flex-col sm:flex-row gap-2">
-          <input
-            type="text"
-            id="offlinePlayerInput"
-            placeholder="輸入現場玩家名字（例如：小美、阿哲）"
-            maxlength="12"
-            class="flex-1 bg-[#fbf7ef] border-2 border-zinc-900 rounded-xl px-3.5 py-2.5 text-sm font-black text-zinc-900 placeholder-zinc-400 outline-none"
-          />
-          <div class="flex gap-2">
-            <button
-              type="button"
-              id="offlineNewPrefBtn"
-              onclick="toggleOfflineNewPref()"
-              class="px-3.5 py-2.5 rounded-xl brutal-btn bg-sky-300 text-zinc-900 text-xs font-black cursor-pointer shrink-0"
-            >
-              🤵 滿分男
-            </button>
-            <button
-              type="submit"
-              class="px-4 py-2.5 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 text-xs sm:text-sm font-black cursor-pointer shrink-0"
-            >
-              + 加入名單
-            </button>
-          </div>
+        <form onsubmit="addOfflinePlayer(event)" class="flex gap-2">
+          <input type="text" id="offlinePlayerInput" placeholder="輸入現場玩家名字" maxlength="12" class="flex-1 bg-[#fbf7ef] border-2 border-zinc-900 rounded-xl px-3.5 py-2.5 text-sm font-black text-zinc-900 outline-none" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 text-xs sm:text-sm font-black cursor-pointer shrink-0">
+            + 加入
+          </button>
         </form>
 
-        <!-- 快捷填入 / 清空 -->
         <div class="flex items-center justify-between text-xs font-black">
-          <button
-            type="button"
-            onclick="fillOfflineSamplePlayers()"
-            class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-yellow-200 border-2 border-zinc-900 text-zinc-800 cursor-pointer"
-          >
+          <button type="button" onclick="fillOfflineSamplePlayers()" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-yellow-200 border-2 border-zinc-900 text-zinc-800 cursor-pointer">
             ✨ 一鍵填入範例 4 人
           </button>
           <span class="text-zinc-500">目前已加入 <strong id="offlineLobbyCount" class="text-rose-600 font-num">0</strong> 人</span>
         </div>
 
-        <!-- 線下名單列表 -->
-        <div id="offlineLobbyPlayerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
-          <!-- JS 動態渲染 -->
+        <div id="offlineLobbyPlayerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1"></div>
+
+        <!-- 結束門檻設定（線下單機版） -->
+        <div class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-2.5">
+          <div class="text-xs sm:text-sm font-black text-zinc-900">🏁 設定結束門檻（可選誤差或神準達標）</div>
+          <div id="offlineWinCondBtns" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            <button type="button" onclick="setOfflineWinCondition('diff', 5)" data-cond="diff:5" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-white text-zinc-600">誤差 5分</button>
+            <button type="button" onclick="setOfflineWinCondition('diff', 10)" data-cond="diff:10" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-yellow-300 text-zinc-900">誤差 10分</button>
+            <button type="button" onclick="setOfflineWinCondition('diff', 15)" data-cond="diff:15" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-white text-zinc-600">誤差 15分</button>
+            <button type="button" onclick="setOfflineWinCondition('hits', 2)" data-cond="hits:2" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-white text-zinc-600">神準 2次</button>
+            <button type="button" onclick="setOfflineWinCondition('hits', 3)" data-cond="hits:3" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-white text-zinc-600">神準 3次</button>
+            <button type="button" onclick="setOfflineWinCondition('none', 0)" data-cond="none:0" class="py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer bg-white text-zinc-600">∞ 無限</button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onclick="startOfflineGame()"
-          class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
-        >
-          <span>🎉</span> <span>開始線下聚會轉盤！</span>
+        <button type="button" onclick="startOfflineGame()" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2">
+          <span>🎡</span> <span>開始線下聚會轉盤！</span>
         </button>
       </div>
     </div>
   </main>
 
-  <!-- ==================== 畫面 2：多人同步攝影棚遊戲間（線上版） ==================== -->
-  <main id="roomView" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-5 sm:py-7 space-y-5">
-
-    <!-- 1. 頂部橫向「現場來賓名牌與戰績列」 -->
-    <section class="brutal-box rounded-3xl p-4 sm:p-5">
+  <!-- 畫面 2：線上多人大舞台 -->
+  <main id="roomView" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-4 sm:py-6 space-y-4">
+    <section class="brutal-box rounded-3xl p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-lg bg-zinc-900 text-yellow-300 text-xs font-black">
-            LIVE 來賓席
-          </span>
-          <h2 class="text-sm sm:text-base font-black text-zinc-900">
-            在線玩家 (<span id="roomPlayerCount" class="font-num text-rose-600">0</span> 人)
-          </h2>
+          <span class="px-2.5 py-0.5 rounded-lg bg-zinc-900 text-yellow-300 text-xs font-black">🌐 連線玩家</span>
+          <h2 class="text-sm sm:text-base font-black text-zinc-900">在線 (<span id="roomPlayerCount" class="font-num text-rose-600">0</span> 人)</h2>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="toggleMyTargetPref()"
-            id="myPrefSwitchBtn"
-            class="px-3 py-1 rounded-xl brutal-btn bg-sky-300 hover:bg-sky-200 text-xs font-black text-zinc-900 cursor-pointer"
-          >
-            切換我的題目偏好
-          </button>
-          <button
-            type="button"
-            id="resetScoresBtn"
-            onclick="handleResetAllStats()"
-            class="hidden px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-rose-100 text-xs font-black text-rose-600 cursor-pointer"
-          >
-            重置戰績
-          </button>
-        </div>
+        <button type="button" id="resetScoresBtn" onclick="handleResetAllStats()" class="hidden px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-rose-100 text-xs font-black text-rose-600 cursor-pointer">
+          重置戰績
+        </button>
       </div>
-
-      <!-- 橫向名牌卡片列 -->
-      <div id="playersStripList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-        <!-- JS 動態生成每位玩家名牌 -->
-      </div>
+      <div id="playersStripList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
     </section>
 
-    <!-- 2. 中央大舞台：全體同步轉盤 ＋ 自動隱蔽撲克牌 -->
-    <section id="mainGameStage" class="brutal-box rounded-3xl p-5 sm:p-8 relative overflow-hidden">
-      <!-- 動態渲染：轉盤階段 / 盲抽猜分階段 / 揭曉結算階段 -->
-    </section>
-
-    <!-- 3. 底部可折疊「分級靈感小抄」筆記本抽屜 -->
-    <section class="brutal-box rounded-3xl overflow-hidden">
-      <button
-        type="button"
-        onclick="toggleInspirationDrawer()"
-        class="w-full p-4 sm:px-6 flex items-center justify-between text-left bg-amber-200 hover:bg-amber-300 transition cursor-pointer"
-      >
-        <span class="font-black text-sm sm:text-base text-zinc-900 flex items-center gap-2">
-          <span>📒</span> <span>出題卡詞？點開「1～10 分缺點靈感小抄」</span>
-        </span>
-        <span id="inspirationArrow" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-yellow-300 text-xs font-black">
-          ▼ 展開
-        </span>
-      </button>
-
-      <div id="inspirationContent" class="hidden border-t-3 border-zinc-900 p-4 sm:p-6 bg-white">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <!-- 1~3 分 -->
-          <div class="p-3.5 rounded-2xl bg-rose-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-rose-700 flex items-center justify-between">
-              <span>🔥 1～3 分：地獄級</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px]">A, 2, 3</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>前任就住在正對面，每天一起搭電梯上班。</li>
-              <li>吵架就把你們的私密事拿去跟兄弟／閨蜜直播討論。</li>
-              <li>每月固定偷轉一半薪水給前任當精神撫慰金。</li>
-            </ul>
-          </div>
-
-          <!-- 4~6 分 -->
-          <div class="p-3.5 rounded-2xl bg-amber-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-amber-800 flex items-center justify-between">
-              <span>🚩 4～6 分：嚴重扣分</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px]">4, 5, 6</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>超級媽寶／爸寶，連今晚要不要牽手都要打電話問媽媽。</li>
-              <li>出門約會連 15 元飲料錢都要跟你 AA 算到個位數。</li>
-              <li>手機永遠螢幕朝下放，借看幾點幾分都死不肯給看。</li>
-            </ul>
-          </div>
-
-          <!-- 7~9 分 -->
-          <div class="p-3.5 rounded-2xl bg-emerald-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-emerald-800 flex items-center justify-between">
-              <span>🤪 7～9 分：微瑕可愛</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px]">7, 8, 9</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>吃火鍋一定要把芋頭丟下去煮到整鍋湯都糊糊的。</li>
-              <li>打噴嚏會超大聲喊出自己全名，但長得超帥／超美。</li>
-              <li>睡覺一定要抱著小時候那條發黃破爛的小被被。</li>
-            </ul>
-          </div>
-
-          <!-- 10 分 -->
-          <div class="p-3.5 rounded-2xl bg-sky-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-sky-800 flex items-center justify-between">
-              <span>👑 10 分：滿分天花板</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px]">10</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>顏值高、情緒穩定、超寵你，唯一缺點是對你太好。</li>
-              <li>沒有任何真實缺點，硬要挑就是「太早睡覺不熬夜」。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <section id="mainGameStage" class="brutal-box rounded-3xl p-4 sm:p-7 relative overflow-hidden"></section>
   </main>
 
-  <!-- ==================== 畫面 3：📱 線下聚會（單機傳手機版）遊戲間 ==================== -->
-  <main id="offlineGameView" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-5 sm:py-7 space-y-5">
-    <!-- 1. 現場來賓名牌與戰績列 -->
-    <section class="brutal-box rounded-3xl p-4 sm:p-5">
+  <!-- 畫面 3：線下聚會單機版大舞台 -->
+  <main id="offlineGameView" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-4 sm:py-6 space-y-4">
+    <section class="brutal-box rounded-3xl p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-400 border-2 border-zinc-900 text-zinc-900 text-xs font-black">
-            📱 線下聚會模式
-          </span>
-          <h2 class="text-sm sm:text-base font-black text-zinc-900">
-            現場玩家 (<span id="offlineRoomCount" class="font-num text-rose-600">0</span> 人)
-          </h2>
+          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-400 border-2 border-zinc-900 text-zinc-900 text-xs font-black">📱 線下聚會</span>
+          <h2 class="text-sm sm:text-base font-black text-zinc-900">現場玩家 (<span id="offlineRoomCount" class="font-num text-rose-600">0</span> 人)</h2>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="resetOfflineStats()"
-            class="px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-rose-100 text-xs font-black text-rose-600 cursor-pointer"
-          >
-            重置戰績
-          </button>
-        </div>
+        <button type="button" onclick="resetOfflineStats()" class="px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-rose-100 text-xs font-black text-rose-600 cursor-pointer">
+          重置戰績
+        </button>
       </div>
-
-      <div id="offlinePlayersStrip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-        <!-- JS 動態生成 -->
-      </div>
+      <div id="offlinePlayersStrip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
     </section>
 
-    <!-- 2. 線下大舞台：轉盤抽人 + 傳手機防偷看（閉眼提醒 ➔ 偷看點數 ➔ 蓋牌傳手機 ➔ 揭曉） -->
-    <section id="offlineMainStage" class="brutal-box rounded-3xl p-5 sm:p-8 relative overflow-hidden">
-      <!-- JS 動態渲染 -->
-    </section>
-
-    <!-- 3. 線下版同樣可展開「1～10 分缺點靈感小抄」 -->
-    <section class="brutal-box rounded-3xl overflow-hidden">
-      <button
-        type="button"
-        onclick="toggleOfflineInspiration()"
-        class="w-full p-4 sm:px-6 flex items-center justify-between text-left bg-amber-200 hover:bg-amber-300 transition cursor-pointer"
-      >
-        <span class="font-black text-sm sm:text-base text-zinc-900 flex items-center gap-2">
-          <span>📒</span> <span>出題卡詞？點開「1～10 分缺點靈感小抄」</span>
-        </span>
-        <span id="offlineInspirationArrow" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-yellow-300 text-xs font-black">
-          ▼ 展開
-        </span>
-      </button>
-
-      <div id="offlineInspirationContent" class="hidden border-t-3 border-zinc-900 p-4 sm:p-6 bg-white">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-2xl bg-rose-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-rose-700 flex items-center justify-between">
-              <span>🔥 1～3 分：地獄級</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px]">A, 2, 3</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>前任就住在正對面，每天一起搭電梯上班。</li>
-              <li>吵架就把你們的私密事拿去跟兄弟／閨蜜直播討論。</li>
-              <li>每月固定偷轉一半薪水給前任當精神撫慰金。</li>
-            </ul>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-amber-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-amber-800 flex items-center justify-between">
-              <span>🚩 4～6 分：嚴重扣分</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px]">4, 5, 6</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>超級媽寶／爸寶，連今晚要不要牽手都要打電話問媽媽。</li>
-              <li>出門約會連 15 元飲料錢都要跟你 AA 算到個位數。</li>
-              <li>手機永遠螢幕朝下放，借看幾點幾分都死不肯給看。</li>
-            </ul>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-emerald-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-emerald-800 flex items-center justify-between">
-              <span>🤪 7～9 分：微瑕可愛</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px]">7, 8, 9</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>吃火鍋一定要把芋頭丟下去煮到整鍋湯都糊糊的。</li>
-              <li>打噴嚏會超大聲喊出自己全名，但長得超帥／超美。</li>
-              <li>睡覺一定要抱著小時候那條發黃破爛的小被被。</li>
-            </ul>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-sky-100 border-2 border-zinc-900 space-y-1.5">
-            <div class="font-black text-sky-800 flex items-center justify-between">
-              <span>👑 10 分：滿分天花板</span>
-              <span class="font-num px-1.5 py-0.5 rounded bg-sky-600 text-white text-[10px]">10</span>
-            </div>
-            <ul class="list-disc list-inside text-zinc-800 font-medium space-y-1 leading-relaxed">
-              <li>顏值高、情緒穩定、超寵你，唯一缺點是對你太好。</li>
-              <li>沒有任何真實缺點，硬要挑就是「太早睡覺不熬夜」。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="offlineMainStage" class="brutal-box rounded-3xl p-4 sm:p-7 relative overflow-hidden"></section>
   </main>
 
-  <!-- ==================== 離開房間確認視窗 ==================== -->
+  <!-- 靈感小抄彈窗 -->
+  <div id="tipsModal" class="fixed inset-0 z-50 hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="brutal-box rounded-3xl max-w-lg w-full p-6 space-y-4 relative max-h-[85vh] overflow-y-auto">
+      <button type="button" onclick="closeTipsModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl brutal-btn bg-white font-black text-zinc-900 cursor-pointer">✕</button>
+      <h3 class="text-xl font-black text-zinc-900">💡 1～10 分缺點靈感小抄</h3>
+      <div class="space-y-2 text-xs sm:text-sm font-bold text-zinc-700">
+        <div class="p-2.5 rounded-xl bg-rose-100 border-2 border-zinc-900"><strong>1～2 分（地獄級扣分）：</strong>出軌慣犯、會動手打人、欠錢不還還偷刷你的卡</div>
+        <div class="p-2.5 rounded-xl bg-orange-100 border-2 border-zinc-900"><strong>3～4 分（超母湯）：</strong>吃飯發出巨大咀嚼聲、跟前任每天睡前通話、極度媽寶</div>
+        <div class="p-2.5 rounded-xl bg-yellow-100 border-2 border-zinc-900"><strong>5～6 分（小扣分看個人）：</strong>吃火鍋把芋頭煮爛、永遠已讀不回、房間超級亂</div>
+        <div class="p-2.5 rounded-xl bg-sky-100 border-2 border-zinc-900"><strong>7～8 分（無傷大雅）：</strong>偶爾打呼、看電影會忍不住猜劇情、不吃香菜</div>
+        <div class="p-2.5 rounded-xl bg-emerald-100 border-2 border-zinc-900"><strong>9～10 分（真滿分天使）：</strong>情緒穩定又會做菜、超疼另一半、幾乎沒有任何缺點！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 離開房間確認視窗 -->
   <div id="leaveConfirmModal" class="fixed inset-0 z-50 hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="brutal-box rounded-3xl max-w-sm w-full p-6 space-y-4 text-center">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-300 border-2 border-zinc-900 flex items-center justify-center text-2xl">
-        🚪
-      </div>
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-300 border-2 border-zinc-900 flex items-center justify-center text-2xl">🚪</div>
       <h3 class="text-xl font-black text-zinc-900">確定要退出目前房間嗎？</h3>
-      <p class="text-xs font-bold text-zinc-600 leading-relaxed">
-        退出後會回到大廳；只要房間還在，隨時輸入相同房號都能再回來。
-      </p>
       <div class="flex gap-3 pt-1">
-        <button
-          type="button"
-          onclick="closeLeaveConfirmModal()"
-          class="flex-1 py-3 rounded-xl brutal-btn bg-white hover:bg-zinc-100 text-zinc-900 font-black text-sm cursor-pointer"
-        >
-          繼續玩
-        </button>
-        <button
-          type="button"
-          onclick="confirmLeaveRoom()"
-          class="flex-1 py-3 rounded-xl brutal-btn bg-rose-400 hover:bg-rose-300 text-zinc-900 font-black text-sm cursor-pointer"
-        >
-          確定退出
-        </button>
+        <button type="button" onclick="closeLeaveConfirmModal()" class="flex-1 py-3 rounded-xl brutal-btn bg-white text-zinc-900 font-black text-sm cursor-pointer">繼續玩</button>
+        <button type="button" onclick="confirmLeaveRoom()" class="flex-1 py-3 rounded-xl brutal-btn bg-rose-400 text-zinc-900 font-black text-sm cursor-pointer">確定退出</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 🥤 請製作人喝杯飲料（贊助斗內彈窗） ==================== -->
-  <div id="sponsorModal" class="fixed inset-0 z-50 hidden bg-zinc-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="brutal-box rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 relative">
-      <button
-        type="button"
-        onclick="closeSponsorModal()"
-        class="absolute top-4 right-4 w-9 h-9 rounded-xl brutal-btn bg-white hover:bg-zinc-100 font-black text-zinc-900 flex items-center justify-center cursor-pointer"
-        title="關閉"
-      >✕</button>
-
-      <div class="text-center space-y-2 pt-1">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-yellow-300 border-3 border-zinc-900 shadow-[4px_4px_0px_#18181b] flex items-center justify-center text-3xl rotate-[-3deg]">
-          🥤
-        </div>
-        <h3 class="text-xl sm:text-2xl font-black text-zinc-900">
-          請製作人喝杯飲料
-        </h3>
-        <p class="text-xs sm:text-sm font-bold text-zinc-600 leading-relaxed">
-          感謝你們喜歡《他是滿分人》！如果這局讓大家笑得很開心，歡迎隨手贊助支持開發更多派對小遊戲 ❤️
-        </p>
-      </div>
-
-      <!-- 動態填入的贊助方式（歐付寶 / PayPal / 銀行轉帳 / QR Code） -->
-      <div id="sponsorContentArea" class="space-y-3">
-        <!-- 由 JS 根據 SPONSOR_CONFIG 自動渲染 -->
-      </div>
-
-      <button
-        type="button"
-        onclick="closeSponsorModal()"
-        class="w-full py-3 rounded-xl brutal-btn bg-zinc-900 hover:bg-zinc-800 text-yellow-300 font-black text-sm cursor-pointer"
-      >
-        回到遊戲繼續嗨！
-      </button>
-    </div>
-  </div>
-
-  <!-- 浮動 Toast 提示 -->
+  <!-- 浮動 Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
     <div id="toastText" class="bg-zinc-900 border-2 border-yellow-300 text-yellow-300 px-5 py-2.5 rounded-full text-xs sm:text-sm font-black shadow-xl">
       提示訊息
     </div>
   </div>
 
-  <!-- 頁尾 -->
-  <footer class="py-5 px-4 border-t-2 border-zinc-900/15">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-      <button
-        type="button"
-        onclick="openSponsorModal()"
-        class="px-4 py-2 rounded-2xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer"
-      >
-        <span>🥤</span>
-        <span>請製作人喝杯飲料，感謝！</span>
-      </button>
-      <span class="text-xs font-bold text-zinc-500">
-        <strong class="text-zinc-900">YeahBby Studio</strong> 出品・《他是滿分人》線上＋線下雙模式派對平台
-      </span>
-    </div>
+  <footer class="py-4 px-4 text-center text-xs font-bold text-zinc-500 border-t-2 border-zinc-900/10">
+    <strong class="text-zinc-900">YeahBby Studio</strong> 出品・《他是滿分人》
   </footer>
 
-  <!-- ==================== Firebase 模組與多人同步引擎 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 【免費獨立上架設定區】
-    // 將檔案下載成 index.html 放到 GitHub Pages / Vercel 上架時，請把你的 Firebase 設定貼在下方：
-    // =========================================================================
     const MY_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCKNOiuNeSc10rbB1gKyF3T2CK2dD5P7eE",
       authDomain: "yeahbby-1e95a.firebaseapp.com",
@@ -961,1491 +369,110 @@
       measurementId: "G-RF9TJEKVHY"
     };
 
-    // =========================================================================
-    // 【🥤 斗內贊助收款設定區】
-    // 辦好歐付寶（O'Pay）實況主贊助網址或 PayPal.Me 網址後，直接貼進下方雙引號裡即可：
-    // =========================================================================
-    const SPONSOR_CONFIG = {
-      opayUrl: "",         // 歐付寶贊助網址，例如："https://payment.opay.tw/Broadcaster/Donate/XXXXXXX"
-      paypalUrl: "",       // PayPal.Me 網址，例如："https://paypal.me/你的英文暱稱"
-      supportUrl: "",      // 其他通用贊助網址（如 Portaly 傳送門），例如："https://portaly.cc/你的暱稱"
-      qrCodeImageUrl: "",  // 若有台灣 Pay / 街口收款 QR Code 圖片網址可填在此
-      bankCode: "007 第一銀行",        // 銀行代碼與名稱
-      bankAccount: "41268250974"      // 銀行轉帳帳號
-    };
-
-    // ==================== 1. 初始化 Firebase 與環境變數 ====================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'he-is-a-10-party-studio';
-    let firebaseConfig = MY_FIREBASE_CONFIG;
-
-    if (!firebaseConfig && typeof __firebase_config !== 'undefined') {
-      try {
-        firebaseConfig = JSON.parse(__firebase_config);
-      } catch (e) {
-        console.error('解析 __firebase_config 失敗:', e);
-      }
-    }
-
-    let app = null;
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let currentRoomCode = null;
-    let currentRoomData = null;
-    let roomUnsubscribe = null;
-
-    // 轉盤動畫本地控制狀態
-    let wheelAngle = 0;
-    let wheelAnimFrameId = null;
-    let lastAnimatedSpinId = null;
-    let lastWheelTickIndex = -1;
-
-    // 本地 UI 狀態
-    let lobbySelectedPref = 'male';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'he-is-a-10-v1';
+    let app = null, db = null, auth = null;
+    let currentUser = null, currentRoomCode = null, currentRoomData = null, roomUnsubscribe = null;
     let localSelectedGuess = null;
-    let soundEnabled = true;
-    let isDarkTheme = false;
-    const THEME_STORAGE_KEY = 'he_is_a_10_theme_v1';
+    let soundEnabled = true, isDarkTheme = false;
 
-    // ==================== 點擊 LOGO 返回首頁大廳 ====================
-    window.goHomeFromLogo = function () {
-      const inOnlineRoom = !document.getElementById('roomView').classList.contains('hidden');
-      const inOfflineGame = !document.getElementById('offlineGameView').classList.contains('hidden');
+    const THEME_KEY = 'he_is_a_10_theme_v1';
+    const OFFLINE_KEY = 'he_is_a_10_offline_v1';
 
-      if (inOnlineRoom) {
-        openLeaveConfirmModal();
-        return;
-      }
-
-      if (inOfflineGame) {
-        exitOfflineMode();
-        playTone(580, 'sine', 0.08, 0.12);
-        showToast('🏠 已回到首頁大廳');
-        return;
-      }
-
-      switchLobbyTab('online');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      playTone(620, 'sine', 0.07, 0.1);
-    };
-
-    // ==================== 瀏覽器上一頁 / 手機返回鍵安全攔截 ====================
-    function pushViewHistoryState(viewName) {
-      try {
-        window.history.pushState({ yeahbbyView: viewName }, '', window.location.href);
-      } catch (e) {}
-    }
-
-    window.addEventListener('popstate', function () {
-      const inOnlineRoom = !document.getElementById('roomView').classList.contains('hidden');
-      const inOfflineGame = !document.getElementById('offlineGameView').classList.contains('hidden');
-
-      if (inOnlineRoom) {
-        pushViewHistoryState('room');
-        openLeaveConfirmModal();
-      } else if (inOfflineGame) {
-        exitOfflineMode();
-        showToast('🏠 已返回首頁大廳');
-      }
-    });
-
-    // ==================== 主題切換 (亮色版 <-> 深色版) ====================
-    function applyColorTheme(dark) {
-      isDarkTheme = Boolean(dark);
-      const body = document.body;
-      const btn = document.getElementById('themeToggleBtn');
-      const icon = document.getElementById('themeIcon');
-      const label = document.getElementById('themeLabel');
-      const logoFrame = document.getElementById('brandLogoFrame');
-      const ybInnerBorder = document.getElementById('ybInnerBorder');
-      const ybHoleTop = document.getElementById('ybHoleTop');
-      const ybHoleBot = document.getElementById('ybHoleBot');
-
-      if (isDarkTheme) {
-        body.classList.add('dark-theme');
-        if (btn) {
-          btn.className = 'px-2.5 py-1 rounded-xl bg-yellow-300 hover:bg-yellow-200 border-2 border-yellow-300 shadow-[3px_3px_0px_#fb7185] text-xs font-black text-zinc-900 flex items-center gap-1 cursor-pointer transition';
-        }
-        if (icon) icon.textContent = '☀️';
-        if (label) label.textContent = '亮色版';
-        if (logoFrame) {
-          logoFrame.style.backgroundColor = '#09090b';
-          logoFrame.style.borderColor = '#fde047';
-          logoFrame.style.boxShadow = '3px 3px 0px #fb7185';
-        }
-        if (ybInnerBorder) ybInnerBorder.setAttribute('stroke', '#fb7185');
-        if (ybHoleTop) ybHoleTop.setAttribute('fill', '#09090b');
-        if (ybHoleBot) ybHoleBot.setAttribute('fill', '#09090b');
-      } else {
-        body.classList.remove('dark-theme');
-        if (btn) {
-          btn.className = 'px-2.5 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 border-2 border-zinc-900 shadow-[3px_3px_0px_#fde047] text-xs font-black text-yellow-300 flex items-center gap-1 cursor-pointer transition';
-        }
-        if (icon) icon.textContent = '🌙';
-        if (label) label.textContent = '深色版';
-        if (logoFrame) {
-          logoFrame.style.backgroundColor = '#ffffff';
-          logoFrame.style.borderColor = '#18181b';
-          logoFrame.style.boxShadow = '3px 3px 0px #18181b';
-        }
-        if (ybInnerBorder) ybInnerBorder.setAttribute('stroke', '#0284c7');
-        if (ybHoleTop) ybHoleTop.setAttribute('fill', '#ffffff');
-        if (ybHoleBot) ybHoleBot.setAttribute('fill', '#ffffff');
-      }
-
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, isDarkTheme ? 'dark' : 'light');
-      } catch (e) {}
-    }
-
-    window.toggleColorTheme = function () {
-      applyColorTheme(!isDarkTheme);
-      playTone(isDarkTheme ? 440 : 620, 'sine', 0.08, 0.12);
-      showToast(isDarkTheme ? '🌙 已切換為「暗黑霓虹深色版」' : '☀️ 已切換為「復古綜藝亮色版」');
-    };
-
-    function loadSavedTheme() {
-      try {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        if (saved === 'dark') {
-          applyColorTheme(true);
-        }
-      } catch (e) {}
-    }
-
-    const PROFILE_STORAGE_KEY = 'he_is_a_10_profile_v2';
     const SUITS = [
-      { symbol: '♠', color: 'text-zinc-900', isRed: false },
-      { symbol: '♥', color: 'text-rose-600', isRed: true },
-      { symbol: '♦', color: 'text-rose-600', isRed: true },
-      { symbol: '♣', color: 'text-zinc-900', isRed: false }
+      { symbol: '♠', isRed: false },
+      { symbol: '♥', isRed: true },
+      { symbol: '♦', isRed: true },
+      { symbol: '♣', isRed: false }
     ];
 
-    const WHEEL_COLORS = [
-      '#fde047', // 亮黃
-      '#7dd3fc', // 天藍
-      '#fda4af', // 珊瑚粉
-      '#86efac', // 薄荷綠
-      '#c4b5fd', // 薰衣草紫
-      '#fdba74', // 蜜桃橘
-      '#5eead4', // 湖水綠
-      '#f9a8d4'  // 櫻花粉
-    ];
-
-    // ==================== 2. Web Audio API 綜藝音效引擎 ====================
+    // ==================== 共用音效與主題 ====================
     let audioCtx = null;
-
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.14, delay = 0) {
+    function playTone(freq, type = 'sine', dur = 0.1, gainVal = 0.12, delay = 0) {
       if (!soundEnabled) return;
       try {
-        ensureAudioCtx();
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
         if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const g = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
         osc.start(audioCtx.currentTime + delay);
-        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+        osc.stop(audioCtx.currentTime + delay + dur + 0.02);
       } catch (e) {}
-    }
-
-    function playWheelTickSound() {
-      playTone(760, 'triangle', 0.045, 0.11, 0);
-    }
-
-    function playWheelWinSound() {
-      playTone(523.25, 'triangle', 0.15, 0.16, 0);
-      playTone(659.25, 'triangle', 0.15, 0.16, 0.08);
-      playTone(783.99, 'triangle', 0.25, 0.18, 0.16);
     }
 
     function playExactHitFanfare() {
-      [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
-        playTone(f, 'triangle', 0.22, 0.18, i * 0.07);
-      });
+      playTone(523, 'triangle', 0.12, 0.16, 0);
+      playTone(659, 'triangle', 0.12, 0.16, 0.1);
+      playTone(784, 'triangle', 0.2, 0.18, 0.2);
+      playTone(1046, 'triangle', 0.35, 0.2, 0.32);
     }
 
     window.toggleSound = function () {
       soundEnabled = !soundEnabled;
       document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('soundLabel').textContent = soundEnabled ? '音效開' : '靜音';
-      if (soundEnabled) {
-        playTone(660, 'sine', 0.09, 0.14);
-        showToast('🔊 已開啟綜藝音效');
-      } else {
-        showToast('🔇 已靜音');
-      }
     };
 
-    // ==================== 3. 認證與初始化啟動 ====================
-    async function initPlatform() {
-      loadSavedTheme();
-      loadSavedProfileToInputs();
-      loadOfflinePlayersFromStorage();
-      renderOfflineLobbyPlayers();
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const roomFromUrl = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-      if (roomFromUrl) {
-        document.getElementById('joinRoomCodeInput').value = roomFromUrl;
-      }
-
-      if (!firebaseConfig) {
-        updateConnectionBadge('error', '線上模式待設定');
-        return;
-      }
-
-      try {
-        app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        // 使用自訂 Firebase 專案時優先直接匿名登入，避免環境內建 token 與專案不符導致 custom-token-mismatch
-        const isUsingCustomConfig = Boolean(MY_FIREBASE_CONFIG && MY_FIREBASE_CONFIG.projectId);
-        if (!isUsingCustomConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          try {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } catch (tokenErr) {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        updateConnectionBadge('online', '即時連線就緒');
-
-        const savedProfile = getSavedProfile();
-        if (savedProfile && savedProfile.lastRoomCode && !roomFromUrl) {
-          await tryAutoRejoinRoom(savedProfile.lastRoomCode);
-        }
-      } catch (err) {
-        console.error('Firebase 初始化或登入失敗:', err);
-        updateConnectionBadge('error', '連線異常');
-        showToast('⚠️ 雲端連線失敗，請重新整理網頁再試');
-      }
-    }
-
-    function updateConnectionBadge(status, text) {
-      const dot = document.getElementById('connDot');
-      const label = document.getElementById('connText');
-      label.textContent = text;
-      if (status === 'online') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-      } else if (status === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-      }
-    }
-
-    // ==================== 4. 本地記憶玩家資料 ====================
-    function getSavedProfile() {
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveProfile(name, targetPref, lastRoomCode = '') {
-      try {
-        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
-          name,
-          targetPref,
-          lastRoomCode
-        }));
-      } catch (e) {}
-    }
-
-    function loadSavedProfileToInputs() {
-      const saved = getSavedProfile();
-      if (!saved) return;
-      if (saved.name) {
-        document.getElementById('nicknameInput').value = saved.name;
-      }
-      if (saved.targetPref === 'female') {
-        setLobbyPref('female');
-      } else {
-        setLobbyPref('male');
-      }
-    }
-
-    window.setLobbyPref = function (pref) {
-      lobbySelectedPref = pref;
-      const maleBtn = document.getElementById('lobbyPrefMaleBtn');
-      const femaleBtn = document.getElementById('lobbyPrefFemaleBtn');
-      if (pref === 'male') {
-        maleBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-sky-300 text-zinc-900 font-black text-sm flex items-center justify-center gap-2 cursor-pointer';
-        femaleBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-500 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer';
-      } else {
-        femaleBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-pink-300 text-zinc-900 font-black text-sm flex items-center justify-center gap-2 cursor-pointer';
-        maleBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-500 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer';
-      }
+    window.toggleColorTheme = function () {
+      isDarkTheme = !isDarkTheme;
+      document.body.classList.toggle('dark-theme', isDarkTheme);
+      document.getElementById('themeIcon').textContent = isDarkTheme ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDarkTheme ? 'dark' : 'light'); } catch (e) {}
     };
 
-    // ==================== 5. 建立房間 / 加入房間 (4 碼英數混合) ====================
-    function getRoomDocRef(roomCode) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
-    }
-
-    /**
-     * 生成 4 碼英文＋數字混合房號（排除易混淆字元 0, O, 1, I, L，且保證至少含 1 英文字母與 1 數字）
-     */
-    function generateAlphanumericRoomCode() {
-      const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ';
-      const digits = '23456789';
-      const allChars = letters + digits;
-
-      const chars = [
-        letters[Math.floor(Math.random() * letters.length)],
-        digits[Math.floor(Math.random() * digits.length)],
-        allChars[Math.floor(Math.random() * allChars.length)],
-        allChars[Math.floor(Math.random() * allChars.length)]
-      ];
-
-      for (let i = chars.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [chars[i], chars[j]] = [chars[j], chars[i]];
-      }
-      return chars.join('');
-    }
-
-    window.handleCreateRoom = async function () {
-      if (!currentUser || !db) {
-        showToast('💡 尚未填入 Firebase 金鑰！請先填入設定，或點上方切換「📱 線下聚會（單機版）」直接開玩');
-        return;
-      }
-
-      const nickname = document.getElementById('nicknameInput').value.trim();
-      if (!nickname) {
-        showToast('⚠️ 請先輸入你的玩家暱稱！');
-        document.getElementById('nicknameInput').focus();
-        return;
-      }
-
-      const btn = document.getElementById('createRoomBtn');
-      btn.disabled = true;
-      btn.textContent = '建立房間中...';
-
-      try {
-        let code = '';
-        for (let attempt = 0; attempt < 8; attempt++) {
-          const candidate = generateAlphanumericRoomCode();
-          const snap = await getDoc(getRoomDocRef(candidate));
-          if (!snap.exists()) {
-            code = candidate;
-            break;
-          }
-        }
-        if (!code) code = generateAlphanumericRoomCode();
-
-        const uid = currentUser.uid;
-        const initialRoom = {
-          roomCode: code,
-          hostUid: uid,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-          phase: 'wheel', // 'wheel' | 'guessing' | 'revealed'
-          noRepeatSpun: true,
-          spunUids: [],
-          remainingDeck: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-          spinState: null,
-          currentTurn: null,
-          players: {
-            [uid]: {
-              uid,
-              name: nickname,
-              targetPref: lobbySelectedPref,
-              rounds: 0,
-              exactHits: 0,
-              totalDiff: 0,
-              joinedAt: Date.now()
-            }
-          }
-        };
-
-        await setDoc(getRoomDocRef(code), initialRoom);
-        saveProfile(nickname, lobbySelectedPref, code);
-        enterRoom(code);
-        playTone(660, 'sine', 0.12, 0.15);
-        showToast(`🎉 已建立房間 ${code}！點擊上方房號可複製給朋友`);
-      } catch (err) {
-        console.error('建立房間失敗:', err);
-        showToast('❌ 建立房間失敗，請稍後再試');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '✨ 開新攝影棚（建立房間）';
-      }
+    window.goHomeFromLogo = function () {
+      if (!document.getElementById('roomView').classList.contains('hidden')) openLeaveConfirmModal();
+      else if (!document.getElementById('offlineGameView').classList.contains('hidden')) exitOfflineMode();
     };
 
-    window.handleJoinRoom = async function (e) {
-      e.preventDefault();
-      if (!currentUser || !db) {
-        showToast('💡 尚未填入 Firebase 金鑰！請先填入設定，或點上方切換「📱 線下聚會（單機版）」直接開玩');
-        return;
-      }
-
-      const nickname = document.getElementById('nicknameInput').value.trim();
-      if (!nickname) {
-        showToast('⚠️ 請先輸入你的玩家暱稱！');
-        document.getElementById('nicknameInput').focus();
-        return;
-      }
-
-      const code = document.getElementById('joinRoomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (code.length !== 4) {
-        showToast('⚠️ 請輸入 4 碼英數混合房號！');
-        document.getElementById('joinRoomCodeInput').focus();
-        return;
-      }
-
-      const btn = document.getElementById('joinRoomBtn');
-      btn.disabled = true;
-
-      try {
-        const roomRef = getRoomDocRef(code);
-        const snap = await getDoc(roomRef);
-        if (!snap.exists()) {
-          showToast(`❌ 找不到房號「${code}」，請確認是否輸入正確！`);
-          return;
-        }
-
-        const data = snap.data();
-        const uid = currentUser.uid;
-        const existingPlayer = data.players && data.players[uid];
-
-        const playerPayload = {
-          uid,
-          name: nickname,
-          targetPref: lobbySelectedPref,
-          rounds: existingPlayer ? (existingPlayer.rounds || 0) : 0,
-          exactHits: existingPlayer ? (existingPlayer.exactHits || 0) : 0,
-          totalDiff: existingPlayer ? (existingPlayer.totalDiff || 0) : 0,
-          joinedAt: existingPlayer ? (existingPlayer.joinedAt || Date.now()) : Date.now()
-        };
-
-        await updateDoc(roomRef, {
-          [`players.${uid}`]: playerPayload,
-          updatedAt: Date.now()
-        });
-
-        saveProfile(nickname, lobbySelectedPref, code);
-        enterRoom(code);
-        playTone(620, 'sine', 0.12, 0.15);
-        showToast(`✅ 成功加入房間 ${code}！`);
-      } catch (err) {
-        console.error('加入房間失敗:', err);
-        showToast('❌ 加入房間發生錯誤，請稍後再試');
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    async function tryAutoRejoinRoom(code) {
-      try {
-        const cleanCode = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (cleanCode.length !== 4) return;
-        const snap = await getDoc(getRoomDocRef(cleanCode));
-        if (!snap.exists()) return;
-        const data = snap.data();
-        if (data.players && data.players[currentUser.uid]) {
-          enterRoom(cleanCode);
-        }
-      } catch (e) {}
-    }
-
-    function enterRoom(code) {
-      currentRoomCode = code;
-      lastAnimatedSpinId = null;
-      localSelectedGuess = null;
-      pushViewHistoryState('room');
-
-      document.getElementById('lobbyView').classList.add('hidden');
-      document.getElementById('roomView').classList.remove('hidden');
-      document.getElementById('headerRoomControls').classList.remove('hidden');
-      document.getElementById('headerRoomCode').textContent = code;
-
-      if (roomUnsubscribe) {
-        roomUnsubscribe();
-      }
-
-      roomUnsubscribe = onSnapshot(
-        getRoomDocRef(code),
-        (docSnap) => {
-          if (!docSnap.exists()) {
-            showToast('⚠️ 此房間已關閉');
-            exitToLobbyUI();
-            return;
-          }
-          currentRoomData = docSnap.data();
-          renderRoomState();
-        },
-        (err) => {
-          console.error('房間監聽錯誤:', err);
-          showToast('⚠️ 房間同步中斷，請重新整理');
-        }
-      );
-    }
-
-    window.openLeaveConfirmModal = function () {
-      document.getElementById('leaveConfirmModal').classList.remove('hidden');
-    };
-
-    window.closeLeaveConfirmModal = function () {
-      document.getElementById('leaveConfirmModal').classList.add('hidden');
-    };
-
+    window.openTipsModal = function () { document.getElementById('tipsModal').classList.remove('hidden'); };
+    window.closeTipsModal = function () { document.getElementById('tipsModal').classList.add('hidden'); };
+    window.openLeaveConfirmModal = function () { document.getElementById('leaveConfirmModal').classList.remove('hidden'); };
+    window.closeLeaveConfirmModal = function () { document.getElementById('leaveConfirmModal').classList.add('hidden'); };
     window.confirmLeaveRoom = function () {
       closeLeaveConfirmModal();
-      const saved = getSavedProfile();
-      if (saved) {
-        saveProfile(saved.name, saved.targetPref, '');
-      }
-      exitToLobbyUI();
-      showToast('已退出房間');
-    };
-
-    function exitToLobbyUI() {
-      if (roomUnsubscribe) {
-        roomUnsubscribe();
-        roomUnsubscribe = null;
-      }
-      if (wheelAnimFrameId) {
-        cancelAnimationFrame(wheelAnimFrameId);
-        wheelAnimFrameId = null;
-      }
+      if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
       currentRoomCode = null;
       currentRoomData = null;
-
       document.getElementById('roomView').classList.add('hidden');
       document.getElementById('headerRoomControls').classList.add('hidden');
       document.getElementById('lobbyView').classList.remove('hidden');
-    }
-
-    // ==================== 6. 玩家資料操作與戰績重置 ====================
-    function getSortedPlayers(roomData) {
-      const map = roomData.players || {};
-      return Object.values(map).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-    }
-
-    window.toggleMyTargetPref = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData) return;
-      const uid = currentUser.uid;
-      const me = currentRoomData.players?.[uid];
-      if (!me) return;
-
-      const nextPref = me.targetPref === 'male' ? 'female' : 'male';
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), {
-          [`players.${uid}.targetPref`]: nextPref,
-          updatedAt: Date.now()
-        });
-        saveProfile(me.name, nextPref, currentRoomCode);
-        playTone(540, 'sine', 0.08, 0.12);
-        showToast(nextPref === 'male' ? '🤵 已切換為猜「滿分男」' : '💃 已切換為猜「滿分女」');
-      } catch (err) {
-        console.error('切換偏好失敗:', err);
-      }
     };
 
-    window.handleResetAllStats = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData) return;
-      if (currentRoomData.hostUid !== currentUser.uid) {
-        showToast('⚠️ 只有房主可以重置全體戰績');
-        return;
-      }
-
-      const players = getSortedPlayers(currentRoomData);
-      const updates = {
-        spunUids: [],
-        updatedAt: Date.now()
-      };
-      players.forEach(p => {
-        updates[`players.${p.uid}.rounds`] = 0;
-        updates[`players.${p.uid}.exactHits`] = 0;
-        updates[`players.${p.uid}.totalDiff`] = 0;
-      });
-
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), updates);
-        playTone(380, 'sine', 0.1, 0.13);
-        showToast('📊 已重置全體玩家的戰績與本輪已抽名單！');
-      } catch (err) {
-        console.error('重置戰績失敗:', err);
-      }
-    };
-
-    window.toggleNoRepeatSpun = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData) return;
-      const nextVal = !currentRoomData.noRepeatSpun;
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), {
-          noRepeatSpun: nextVal,
-          updatedAt: Date.now()
-        });
-      } catch (err) {
-        console.error('更新不重複設定失敗:', err);
-      }
-    };
-
-    // ==================== 7. 同步轉盤抽人 & 自動發牌 ====================
-    window.triggerWheelSpin = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData) return;
-
-      const players = getSortedPlayers(currentRoomData);
-      if (players.length === 0) return;
-
-      if (currentRoomData.spinState && currentRoomData.spinState.isSpinning) {
-        return;
-      }
-
-      let eligiblePlayers = players;
-      let resetSpunList = false;
-      const spunSet = new Set(currentRoomData.spunUids || []);
-
-      if (currentRoomData.noRepeatSpun) {
-        const unspun = players.filter(p => !spunSet.has(p.uid));
-        if (unspun.length > 0) {
-          eligiblePlayers = unspun;
-        } else {
-          eligiblePlayers = players;
-          resetSpunList = true;
-        }
-      }
-
-      const chosenPlayer = eligiblePlayers[Math.floor(Math.random() * eligiblePlayers.length)];
-      const winnerIndex = players.findIndex(p => p.uid === chosenPlayer.uid);
-
-      let deck = Array.isArray(currentRoomData.remainingDeck) && currentRoomData.remainingDeck.length > 0
-        ? [...currentRoomData.remainingDeck]
-        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      const deckIdx = Math.floor(Math.random() * deck.length);
-      const drawnRank = deck.splice(deckIdx, 1)[0];
-      if (deck.length === 0) {
-        deck = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      }
-      const drawnSuit = SUITS[Math.floor(Math.random() * SUITS.length)];
-
-      const nextSpunUids = resetSpunList ? [chosenPlayer.uid] : Array.from(new Set([...spunSet, chosenPlayer.uid]));
-
-      const sliceAngle = (2 * Math.PI) / players.length;
-      const sliceCenterAngle = winnerIndex * sliceAngle + sliceAngle / 2;
-      const jitter = (Math.random() - 0.5) * sliceAngle * 0.55;
-      const targetAngleMod = (( -Math.PI / 2 - (sliceCenterAngle + jitter) ) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-      const extraSpins = (5 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
-      const spinId = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-
-      const spinDurationMs = 3400;
-
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), {
-          phase: 'wheel',
-          spunUids: nextSpunUids,
-          remainingDeck: deck,
-          spinState: {
-            spinId,
-            isSpinning: true,
-            winnerUid: chosenPlayer.uid,
-            winnerName: chosenPlayer.name,
-            winnerIndex,
-            targetAngleMod,
-            extraSpins,
-            startedAt: Date.now(),
-            durationMs: spinDurationMs
-          },
-          currentTurn: {
-            guesserUid: chosenPlayer.uid,
-            guesserName: chosenPlayer.name,
-            targetPref: chosenPlayer.targetPref || 'male',
-            rank: drawnRank,
-            suitSymbol: drawnSuit.symbol,
-            isRed: drawnSuit.isRed,
-            guessedScore: null,
-            revealedAt: null
-          },
-          updatedAt: Date.now()
-        });
-      } catch (err) {
-        console.error('啟動轉盤失敗:', err);
-        showToast('❌ 啟動轉盤失敗，請再試一次');
-      }
-    };
-
-    window.redrawCardForCurrentGuesser = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData || !currentRoomData.currentTurn) return;
-
-      let deck = Array.isArray(currentRoomData.remainingDeck) && currentRoomData.remainingDeck.length > 0
-        ? [...currentRoomData.remainingDeck]
-        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      const deckIdx = Math.floor(Math.random() * deck.length);
-      const drawnRank = deck.splice(deckIdx, 1)[0];
-      if (deck.length === 0) {
-        deck = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      }
-      const drawnSuit = SUITS[Math.floor(Math.random() * SUITS.length)];
-
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), {
-          phase: 'guessing',
-          remainingDeck: deck,
-          'currentTurn.rank': drawnRank,
-          'currentTurn.suitSymbol': drawnSuit.symbol,
-          'currentTurn.isRed': drawnSuit.isRed,
-          'currentTurn.guessedScore': null,
-          'currentTurn.revealedAt': null,
-          updatedAt: Date.now()
-        });
-        localSelectedGuess = null;
-        playTone(580, 'sine', 0.1, 0.13);
-        showToast('🔄 已重新盲抽一張新撲克牌！');
-      } catch (err) {
-        console.error('重抽牌失敗:', err);
-      }
-    };
-
-    window.selectGuessScore = function (num) {
-      localSelectedGuess = num;
-      playTone(520 + num * 25, 'sine', 0.06, 0.11);
-      renderMainStage();
-    };
-
-    window.submitGuessAndReveal = async function () {
-      if (!currentUser || !currentRoomCode || !currentRoomData || !currentRoomData.currentTurn) return;
-      const turn = currentRoomData.currentTurn;
-      if (turn.guesserUid !== currentUser.uid) {
-        showToast('⚠️ 只有本回合猜題者本人可以提交分數喔！');
-        return;
-      }
-      if (localSelectedGuess === null) {
-        showToast('⚠️ 請先點選 1～10 的猜測分數！');
-        return;
-      }
-
-      const guesserUid = turn.guesserUid;
-      const guesserPlayer = currentRoomData.players?.[guesserUid];
-      const diff = Math.abs(turn.rank - localSelectedGuess);
-
-      const updates = {
-        phase: 'revealed',
-        'currentTurn.guessedScore': localSelectedGuess,
-        'currentTurn.revealedAt': Date.now(),
-        updatedAt: Date.now()
-      };
-
-      if (guesserPlayer) {
-        updates[`players.${guesserUid}.rounds`] = (guesserPlayer.rounds || 0) + 1;
-        updates[`players.${guesserUid}.totalDiff`] = (guesserPlayer.totalDiff || 0) + diff;
-        if (diff === 0) {
-          updates[`players.${guesserUid}.exactHits`] = (guesserPlayer.exactHits || 0) + 1;
-        }
-      }
-
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), updates);
-        if (diff === 0) {
-          playExactHitFanfare();
-        } else {
-          playWheelWinSound();
-        }
-      } catch (err) {
-        console.error('揭曉答案失敗:', err);
-        showToast('❌ 揭曉失敗，請再試一次');
-      }
-    };
-
-    window.returnToWheelPhase = async function () {
-      if (!currentUser || !currentRoomCode) return;
-      localSelectedGuess = null;
-      try {
-        await updateDoc(getRoomDocRef(currentRoomCode), {
-          phase: 'wheel',
-          spinState: null,
-          updatedAt: Date.now()
-        });
-        playTone(480, 'sine', 0.09, 0.12);
-      } catch (err) {
-        console.error('返回轉盤失敗:', err);
-      }
-    };
-
-    // ==================== 8. Canvas 多人幸運輪盤繪製與同步動畫 ====================
-    function drawWheelCanvas(players, angleRad) {
-      const canvas = document.getElementById('wheelCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const size = canvas.width;
-      const center = size / 2;
-      const radius = center - 8;
-
-      ctx.clearRect(0, 0, size, size);
-
-      if (players.length === 0) return;
-
-      const sliceAngle = (2 * Math.PI) / players.length;
-
-      players.forEach((player, i) => {
-        const startAngle = angleRad + i * sliceAngle;
-        const endAngle = startAngle + sliceAngle;
-
-        ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, startAngle, endAngle);
-        ctx.closePath();
-        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-        ctx.fill();
-
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#18181b';
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(center, center);
-        ctx.rotate(startAngle + sliceAngle / 2);
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#18181b';
-        const fontSize = players.length > 8 ? 15 : players.length > 5 ? 18 : 22;
-        ctx.font = `900 ${fontSize}px "Noto Sans TC", sans-serif`;
-
-        const displayName = player.name.length > 8 ? player.name.slice(0, 7) + '…' : player.name;
-        ctx.fillText(displayName, radius - 22, 0);
-        ctx.restore();
-      });
-
-      ctx.beginPath();
-      ctx.arc(center, center, 28, 0, 2 * Math.PI);
-      ctx.fillStyle = '#18181b';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#fde047';
-      ctx.stroke();
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = '900 13px "Space Grotesk", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('10/10', center, center);
-    }
-
-    function startLocalWheelAnimation(players, spinState) {
-      if (wheelAnimFrameId) {
-        cancelAnimationFrame(wheelAnimFrameId);
-      }
-
-      const startAngle = wheelAngle % (2 * Math.PI);
-      const targetMod = spinState.targetAngleMod;
-      let deltaMod = (targetMod - startAngle) % (2 * Math.PI);
-      if (deltaMod < 0) deltaMod += 2 * Math.PI;
-      const totalRotation = spinState.extraSpins + deltaMod;
-
-      const duration = spinState.durationMs || 3400;
-      const startTime = performance.now();
-      lastWheelTickIndex = -1;
-
-      function animateFrame(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-
-        wheelAngle = startAngle + totalRotation * eased;
-        drawWheelCanvas(players, wheelAngle);
-
-        if (players.length > 0) {
-          const sliceAngle = (2 * Math.PI) / players.length;
-          const normalizedPointer = (((-Math.PI / 2 - wheelAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-          const currentIdx = Math.floor(normalizedPointer / sliceAngle);
-          if (currentIdx !== lastWheelTickIndex) {
-            lastWheelTickIndex = currentIdx;
-            playWheelTickSound();
-          }
-        }
-
-        if (progress < 1) {
-          wheelAnimFrameId = requestAnimationFrame(animateFrame);
-        } else {
-          wheelAnimFrameId = null;
-          playWheelWinSound();
-          if (currentUser && currentRoomData && currentRoomData.phase === 'wheel') {
-            updateDoc(getRoomDocRef(currentRoomCode), {
-              phase: 'guessing',
-              'spinState.isSpinning': false,
-              updatedAt: Date.now()
-            }).catch(() => {});
-          }
-        }
-      }
-
-      wheelAnimFrameId = requestAnimationFrame(animateFrame);
-    }
-
-    // ==================== 9. 畫面渲染：來賓名牌列與主舞台 ====================
-    function renderRoomState() {
-      if (!currentRoomData || !currentUser) return;
-
-      const players = getSortedPlayers(currentRoomData);
-      const myUid = currentUser.uid;
-      const isHost = currentRoomData.hostUid === myUid;
-      const me = currentRoomData.players?.[myUid];
-
-      document.getElementById('roomPlayerCount').textContent = players.length;
-      const resetBtn = document.getElementById('resetScoresBtn');
-      if (isHost) {
-        resetBtn.classList.remove('hidden');
+    window.switchLobbyTab = function (tab) {
+      const onlineBtn = document.getElementById('tabOnlineModeBtn');
+      const offlineBtn = document.getElementById('tabOfflineModeBtn');
+      const onlinePanel = document.getElementById('onlineLobbyPanel');
+      const offlinePanel = document.getElementById('offlineLobbyPanel');
+      if (tab === 'online') {
+        onlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-sky-300 text-zinc-900 font-black text-sm sm:text-base cursor-pointer';
+        offlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base cursor-pointer';
+        onlinePanel.classList.remove('hidden');
+        offlinePanel.classList.add('hidden');
       } else {
-        resetBtn.classList.add('hidden');
+        offlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-emerald-400 text-zinc-900 font-black text-sm sm:text-base cursor-pointer';
+        onlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base cursor-pointer';
+        offlinePanel.classList.remove('hidden');
+        onlinePanel.classList.add('hidden');
+        renderOfflineLobbyPlayers();
       }
-
-      const myPrefBtn = document.getElementById('myPrefSwitchBtn');
-      if (me) {
-        if (me.targetPref === 'male') {
-          myPrefBtn.className = 'px-3 py-1 rounded-xl brutal-btn bg-sky-300 hover:bg-sky-200 text-xs font-black text-zinc-900 cursor-pointer';
-          myPrefBtn.textContent = '🤵 我猜：滿分男（點我切換）';
-        } else {
-          myPrefBtn.className = 'px-3 py-1 rounded-xl brutal-btn bg-pink-300 hover:bg-pink-200 text-xs font-black text-zinc-900 cursor-pointer';
-          myPrefBtn.textContent = '💃 我猜：滿分女（點我切換）';
-        }
-      }
-
-      const spunSet = new Set(currentRoomData.spunUids || []);
-      const activeGuesserUid = (currentRoomData.phase === 'guessing' || currentRoomData.phase === 'revealed')
-        ? currentRoomData.currentTurn?.guesserUid
-        : null;
-
-      const stripEl = document.getElementById('playersStripList');
-      stripEl.innerHTML = players.map(p => {
-        const isMe = p.uid === myUid;
-        const isPlayerHost = p.uid === currentRoomData.hostUid;
-        const isGuesser = p.uid === activeGuesserUid;
-        const isMale = p.targetPref === 'male';
-        const hasSpun = currentRoomData.noRepeatSpun && spunSet.has(p.uid);
-
-        return `
-          <div class="p-3 rounded-2xl border-2 border-zinc-900 transition flex flex-col justify-between ${
-            isGuesser
-              ? 'bg-yellow-300 shadow-[3px_3px_0px_#18181b]'
-              : 'bg-[#fbf7ef]'
-          }">
-            <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="font-black text-sm text-zinc-900 truncate">${escapeHtml(p.name)}</span>
-                ${isMe ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-zinc-900 text-yellow-300 shrink-0">你</span>' : ''}
-                ${isPlayerHost ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400 border border-zinc-900 text-zinc-900 shrink-0">房主</span>' : ''}
-              </div>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-zinc-900 shrink-0 ${
-                isMale ? 'bg-sky-300 text-zinc-900' : 'bg-pink-300 text-zinc-900'
-              }">
-                ${isMale ? '男' : '女'}
-              </span>
-            </div>
-
-            <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-zinc-900/15 text-[11px] font-bold text-zinc-700">
-              <span>🎯 ${p.exactHits || 0}次 / 差${p.totalDiff || 0}分</span>
-              ${isGuesser
-                ? '<span class="text-rose-600 font-black">猜題中！</span>'
-                : hasSpun
-                  ? '<span class="text-zinc-400">本輪已抽</span>'
-                  : '<span class="text-emerald-700">待抽</span>'
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      renderMainStage();
-    }
-
-    /**
-     * 根據撲克牌點數 (1~10) 與花色產生標準撲克牌正面點數陣列排布 (Pip Layout)
-     */
-    function buildStandardPokerCardHTML(rank, suitSymbol, isRed) {
-      const colorClass = isRed ? 'text-rose-600' : 'text-zinc-900';
-      const rankLabel = rank === 1 ? 'A' : String(rank);
-      const tierText = rank <= 3 ? '地獄級' : rank <= 6 ? '扣分級' : rank <= 9 ? '微瑕級' : '真滿分！';
-
-      const PIP_COORDS = {
-        1:  [[50, 50, false, true]],
-        2:  [[50, 22, false], [50, 78, true]],
-        3:  [[50, 20, false], [50, 50, false], [50, 80, true]],
-        4:  [[32, 22, false], [68, 22, false], [32, 78, true], [68, 78, true]],
-        5:  [[32, 22, false], [68, 22, false], [50, 50, false], [32, 78, true], [68, 78, true]],
-        6:  [[32, 22, false], [68, 22, false], [32, 50, false], [68, 50, false], [32, 78, true], [68, 78, true]],
-        7:  [[32, 22, false], [68, 22, false], [50, 36, false], [32, 50, false], [68, 50, false], [32, 78, true], [68, 78, true]],
-        8:  [[32, 22, false], [68, 22, false], [50, 36, false], [32, 50, false], [68, 50, false], [50, 64, true], [32, 78, true], [68, 78, true]],
-        9:  [[32, 20, false], [68, 20, false], [32, 40, false], [68, 40, false], [50, 50, false], [32, 60, true], [68, 60, true], [32, 80, true], [68, 80, true]],
-        10: [[32, 20, false], [68, 20, false], [50, 30, false], [32, 40, false], [68, 40, false], [32, 60, true], [68, 60, true], [50, 70, true], [32, 80, true], [68, 80, true]]
-      };
-
-      const coords = PIP_COORDS[rank] || PIP_COORDS[1];
-      const pipsHTML = coords.map(([x, y, invert, isAce]) => {
-        const cls = `pip-symbol ${invert ? 'pip-invert' : ''} ${isAce ? 'pip-ace' : ''}`;
-        return `<span class="${cls}" style="left: ${x}%; top: ${y}%;">${suitSymbol}</span>`;
-      }).join('');
-
-      return `
-        <div class="relative w-full h-full p-3 sm:p-3.5 flex flex-col justify-between ${colorClass}">
-          <!-- 左上角標準雙向指標 -->
-          <div class="flex justify-between items-start z-10 pointer-events-none">
-            <div class="flex flex-col items-center leading-none">
-              <span class="font-num font-black text-2xl sm:text-3xl tracking-tighter">${rankLabel}</span>
-              <span class="text-lg sm:text-xl mt-0.5">${suitSymbol}</span>
-            </div>
-            <span class="px-2 py-0.5 rounded-md bg-zinc-900 text-yellow-300 text-[10px] sm:text-xs font-black">
-              ${rank} 分・${tierText}
-            </span>
-          </div>
-
-          <!-- 中央標準點數花色陣列 -->
-          <div class="absolute inset-x-7 inset-y-8 pointer-events-none">
-            <div class="pip-grid">
-              ${pipsHTML}
-            </div>
-          </div>
-
-          <!-- 右下角倒置標準指標 -->
-          <div class="flex justify-end items-end z-10 pointer-events-none">
-            <div class="flex flex-col items-center leading-none rotate-180">
-              <span class="font-num font-black text-2xl sm:text-3xl tracking-tighter">${rankLabel}</span>
-              <span class="text-lg sm:text-xl mt-0.5">${suitSymbol}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderMainStage() {
-      const stageEl = document.getElementById('mainGameStage');
-      if (!currentRoomData || !currentUser) return;
-
-      const players = getSortedPlayers(currentRoomData);
-      const myUid = currentUser.uid;
-      const phase = currentRoomData.phase || 'wheel';
-
-      // ==================== 階段 A：全體同步轉盤抽人 ====================
-      if (phase === 'wheel') {
-        const spinState = currentRoomData.spinState;
-        const isSpinning = Boolean(spinState && spinState.isSpinning);
-
-        stageEl.innerHTML = `
-          <div class="max-w-xl mx-auto text-center space-y-5">
-            <div class="space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
-                🎡 STEP 1・全體同步幸運轉盤
-              </span>
-              <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">
-                轉動輪盤，抽出這回合的猜題者！
-              </h3>
-              <p class="text-xs sm:text-sm font-bold text-zinc-500">
-                轉盤停下的瞬間，系統會自動幫他盲抽一張牌（只有他自己看不到點數）
-              </p>
-            </div>
-
-            <!-- 轉盤舞台 + 頂部粗黑指針 -->
-            <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto my-2 select-none">
-              <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_3px_0_#18181b]">
-                <svg width="36" height="36" viewBox="0 0 36 36">
-                  <polygon points="18,34 4,4 32,4" fill="#fb7185" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
-                </svg>
-              </div>
-
-              <canvas
-                id="wheelCanvas"
-                width="360"
-                height="360"
-                class="w-full h-full rounded-full wheel-frame bg-white"
-              ></canvas>
-            </div>
-
-            <!-- 轉盤操作按鈕與不重複開關 -->
-            <div class="space-y-3 pt-1">
-              <button
-                type="button"
-                onclick="triggerWheelSpin()"
-                ${isSpinning ? 'disabled' : ''}
-                class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
-              >
-                <span>🎡</span>
-                <span>${isSpinning ? `正在抽取幸運兒...` : '轉動輪盤選猜題者！'}</span>
-              </button>
-
-              <div class="flex items-center justify-center gap-2">
-                <button
-                  type="button"
-                  onclick="toggleNoRepeatSpun()"
-                  class="px-3.5 py-1.5 rounded-xl border-2 border-zinc-900 text-xs font-black cursor-pointer transition ${
-                    currentRoomData.noRepeatSpun
-                      ? 'bg-sky-300 text-zinc-900'
-                      : 'bg-white text-zinc-500'
-                  }"
-                >
-                  ${currentRoomData.noRepeatSpun ? '☑️ 本輪抽過的人不重複抽' : '⬜ 允許重複抽到同一人'}
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-
-        drawWheelCanvas(players, wheelAngle);
-
-        if (isSpinning && spinState.spinId && spinState.spinId !== lastAnimatedSpinId) {
-          lastAnimatedSpinId = spinState.spinId;
-          startLocalWheelAnimation(players, spinState);
-        }
-        return;
-      }
-
-      // ==================== 階段 B：盲抽猜分中（當事人隱蔽牌面 vs 其他人看牌出題） ====================
-      const turn = currentRoomData.currentTurn;
-      if (!turn) {
-        returnToWheelPhase();
-        return;
-      }
-
-      const isIAmGuesser = turn.guesserUid === myUid;
-      const isMaleTarget = turn.targetPref === 'male';
-      const subjectText = isMaleTarget ? '他是個滿分男' : '她是個滿分女';
-      const safeGuesserName = escapeHtml(turn.guesserName);
-
-      if (phase === 'guessing') {
-        const guessButtonsHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => {
-          const isPicked = localSelectedGuess === num;
-          return `
-            <button
-              type="button"
-              onclick="selectGuessScore(${num})"
-              class="h-11 rounded-xl brutal-btn font-num font-black text-base cursor-pointer ${
-                isPicked
-                  ? 'bg-yellow-300 text-zinc-900 ring-2 ring-zinc-900 scale-105'
-                  : 'bg-white hover:bg-zinc-100 text-zinc-900'
-              }"
-            >${num}</button>
-          `;
-        }).join('');
-
-        stageEl.innerHTML = `
-          <div class="max-w-xl mx-auto space-y-5">
-            <!-- 頂部主題徽章與換人/重抽工具 -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-zinc-900/15">
-              <span class="px-3.5 py-1 rounded-full border-2 border-zinc-900 text-xs sm:text-sm font-black ${
-                isMaleTarget ? 'bg-sky-300 text-zinc-900' : 'bg-pink-300 text-zinc-900'
-              }">
-                ${isMaleTarget ? '🤵 本回合主題：他是個滿分男' : '💃 本回合主題：她是個滿分女'}
-              </span>
-
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  onclick="redrawCardForCurrentGuesser()"
-                  class="px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-zinc-100 text-xs font-black text-zinc-900 cursor-pointer"
-                  title="幫目前這位玩家重抽一張新牌"
-                >
-                  🔄 重抽一張
-                </button>
-                <button
-                  type="button"
-                  onclick="returnToWheelPhase()"
-                  class="px-3 py-1 rounded-xl brutal-btn bg-white hover:bg-zinc-100 text-xs font-black text-zinc-600 cursor-pointer"
-                >
-                  🎡 回轉盤
-                </button>
-              </div>
-            </div>
-
-            <!-- 轉盤中獎者大標題 -->
-            <div class="text-center space-y-1.5">
-              <div class="text-xs font-black text-zinc-500 uppercase tracking-widest">
-                🎉 轉盤鎖定本回合猜題者
-              </div>
-              <h3 class="text-3xl sm:text-4xl font-black text-zinc-900">
-                ${safeGuesserName}
-              </h3>
-            </div>
-
-            <!-- 雙視角引導橫幅 -->
-            <div class="p-3.5 rounded-2xl border-2 border-zinc-900 text-center text-xs sm:text-sm font-black ${
-              isIAmGuesser
-                ? 'bg-rose-300 text-zinc-900'
-                : 'bg-emerald-300 text-zinc-900'
-            }">
-              ${isIAmGuesser
-                ? `🙈 輪到你猜題！系統已自動幫你隱藏牌面，請聽大家描述「${subjectText}」`
-                : `👀 出題者視角：請根據下方牌面點數，為【${safeGuesserName}】編一個「${subjectText}」！`
-              }
-            </div>
-
-            <!-- 自動隱蔽撲克牌舞台：當事人看牌背、其他人看牌面 -->
-            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
-              <div class="w-full h-full deal-animate ${isIAmGuesser ? '' : 'poker-card-flipped'}">
-                <div class="poker-card-inner">
-                  <!-- 牌背（當事人自己的螢幕顯示這面） -->
-                  <div class="poker-card-face poker-card-back p-3 flex items-center justify-center">
-                    <div class="poker-card-back-inner w-full h-full rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center">
-                      <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-2xl sm:text-3xl mb-2.5">
-                        🙈
-                      </div>
-                      <span class="text-sm sm:text-base font-black text-yellow-300">你的盲抽牌已隱藏</span>
-                      <span class="text-[11px] sm:text-xs font-bold text-zinc-300 mt-1.5 leading-relaxed">
-                        其他玩家的螢幕都看得到點數<br/>聽完描述後在下方選幾分！
-                      </span>
-                    </div>
-                  </div>
-
-                  <!-- 牌面（其他玩家的螢幕直接顯示這面） -->
-                  <div class="poker-card-face poker-card-front">
-                    ${buildStandardPokerCardHTML(turn.rank, turn.suitSymbol, turn.isRed)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 猜分操作區：僅限猜題者本人可以點選數字與提交 -->
-            ${isIAmGuesser ? `
-              <div class="p-4 sm:p-5 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-3">
-                <div class="flex items-center justify-between text-xs font-black text-zinc-900">
-                  <span>🤔 聽完大家的描述，你猜這張牌是幾分？</span>
-                  <span class="text-rose-600 shrink-0 ml-2">${localSelectedGuess ? `已選：${localSelectedGuess} 分` : '請點選分數'}</span>
-                </div>
-                <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
-                  ${guessButtonsHTML}
-                </div>
-                <button
-                  type="button"
-                  onclick="submitGuessAndReveal()"
-                  class="w-full py-4 px-6 rounded-2xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <span>✨</span> <span>鎖定猜測並全體揭曉答案！</span>
-                </button>
-              </div>
-            ` : `
-              <div class="p-4 sm:p-5 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 text-center space-y-1.5">
-                <div class="text-sm sm:text-base font-black text-zinc-900">
-                  ⏳ 等待【${safeGuesserName}】輸入猜測分數...
-                </div>
-                <p class="text-xs font-bold text-zinc-500">
-                  請大家輪流描述這個「${subjectText}」的缺點，等他聽完並在自己手機上鎖定分數後就會全體揭曉！
-                </p>
-              </div>
-            `}
-          </div>
-        `;
-        return;
-      }
-
-      // ==================== 階段 C：全體揭曉與誤差結算 ====================
-      if (phase === 'revealed') {
-        const guessed = turn.guessedScore;
-        const actual = turn.rank;
-        const diff = Math.abs(actual - guessed);
-        const isExact = diff === 0;
-
-        stageEl.innerHTML = `
-          <div class="max-w-xl mx-auto space-y-5 text-center">
-            <div class="space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full border-2 border-zinc-900 text-xs font-black ${
-                isExact ? 'bg-yellow-300 text-zinc-900' : 'bg-sky-300 text-zinc-900'
-              }">
-                ${isExact ? '🎯 神準完全猜中！' : '🎊 答案正式揭曉！'}
-              </span>
-              <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">
-                【${safeGuesserName}】的牌面結果
-              </h3>
-            </div>
-
-            <!-- 揭曉翻開的撲克牌 -->
-            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
-              <div class="w-full h-full poker-card-flipped ${isExact ? 'exact-hit-pulse' : ''}">
-                <div class="poker-card-inner">
-                  <div class="poker-card-face poker-card-back"></div>
-                  <div class="poker-card-face poker-card-front">
-                    ${buildStandardPokerCardHTML(actual, turn.suitSymbol, turn.isRed)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 誤差結算對照卡 -->
-            <div class="p-4 sm:p-5 rounded-2xl border-2 border-zinc-900 space-y-2 ${
-              isExact ? 'bg-yellow-300 text-zinc-900' : 'bg-[#fbf7ef] text-zinc-900'
-            }">
-              <div class="flex items-center justify-center gap-4 text-sm sm:text-base font-black">
-                <span>實際牌面：<strong class="font-num text-xl text-rose-600">${actual}</strong> 分</span>
-                <span>｜</span>
-                <span>猜測分數：<strong class="font-num text-xl text-sky-700">${guessed}</strong> 分</span>
-              </div>
-              <p class="text-sm sm:text-base font-black">
-                ${isExact
-                  ? `🔥 太扯啦！誤差 0 分完全命中，【${safeGuesserName}】神準次數 +1！`
-                  : `📊 本回合誤差了 <span class="text-rose-600 underline decoration-2">${diff} 分</span>（已自動計入戰績榜）`
-                }
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onclick="returnToWheelPhase()"
-              class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
-            >
-              <span>🎡</span> <span>回到幸運轉盤，抽下一位玩家！</span>
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    // ==================== 10. 輔助功能（複製分享連結、小抄開關、斗內彈窗、Toast） ====================
-    window.copyRoomCodeAndLink = function () {
-      if (!currentRoomCode) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomCode}`;
-      const copyText = `來玩《他是滿分人》！點網址直接開局（房號：${currentRoomCode}）：${shareUrl}`;
-
-      const tempInput = document.createElement('textarea');
-      tempInput.value = copyText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        playTone(680, 'sine', 0.08, 0.12);
-        showToast(`📋 已複製房號【${currentRoomCode}】與邀請連結，快貼到群組！`);
-      } catch (e) {
-        showToast(`🎟️ 房號是：${currentRoomCode}`);
-      }
-      document.body.removeChild(tempInput);
-    };
-
-    window.toggleInspirationDrawer = function () {
-      const content = document.getElementById('inspirationContent');
-      const arrow = document.getElementById('inspirationArrow');
-      const isHidden = content.classList.contains('hidden');
-      if (isHidden) {
-        content.classList.remove('hidden');
-        arrow.textContent = '▲ 收合';
-      } else {
-        content.classList.add('hidden');
-        arrow.textContent = '▼ 展開';
-      }
-    };
-
-    window.openSponsorModal = function () {
-      const area = document.getElementById('sponsorContentArea');
-      const hasOpay = Boolean(SPONSOR_CONFIG.opayUrl && SPONSOR_CONFIG.opayUrl.trim());
-      const hasPaypal = Boolean(SPONSOR_CONFIG.paypalUrl && SPONSOR_CONFIG.paypalUrl.trim());
-      const hasUrl = Boolean(SPONSOR_CONFIG.supportUrl && SPONSOR_CONFIG.supportUrl.trim());
-      const hasQr = Boolean(SPONSOR_CONFIG.qrCodeImageUrl && SPONSOR_CONFIG.qrCodeImageUrl.trim());
-      const hasBank = Boolean(SPONSOR_CONFIG.bankAccount && SPONSOR_CONFIG.bankAccount.trim());
-
-      let html = '';
-
-      if (hasQr) {
-        html += `
-          <div class="p-3 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 text-center space-y-2">
-            <img src="${escapeHtml(SPONSOR_CONFIG.qrCodeImageUrl)}" alt="贊助 QR Code" class="w-44 h-44 mx-auto rounded-xl border-2 border-zinc-900 object-contain bg-white" />
-            <div class="text-xs font-black text-zinc-700">手機掃描 QR Code 請製作人喝飲料</div>
-          </div>
-        `;
-      }
-
-      if (hasOpay) {
-        html += `
-          <a href="${escapeHtml(SPONSOR_CONFIG.opayUrl)}" target="_blank" rel="noopener noreferrer"
-             class="w-full py-3.5 px-4 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-sm flex items-center justify-center gap-2">
-            <span>🇹🇼</span> <span>歐付寶 O'Pay 贊助（超商／ATM／信用卡）</span>
-          </a>
-        `;
-      }
-
-      if (hasPaypal) {
-        html += `
-          <a href="${escapeHtml(SPONSOR_CONFIG.paypalUrl)}" target="_blank" rel="noopener noreferrer"
-             class="w-full py-3.5 px-4 rounded-2xl brutal-btn bg-sky-300 hover:bg-sky-200 text-zinc-900 font-black text-sm flex items-center justify-center gap-2">
-            <span>🌎</span> <span>PayPal 國際小額贊助</span>
-          </a>
-        `;
-      }
-
-      if (hasUrl) {
-        html += `
-          <a href="${escapeHtml(SPONSOR_CONFIG.supportUrl)}" target="_blank" rel="noopener noreferrer"
-             class="w-full py-3.5 px-4 rounded-2xl brutal-btn bg-amber-300 hover:bg-amber-200 text-zinc-900 font-black text-sm flex items-center justify-center gap-2">
-            <span>🧋</span> <span>前往贊助頁面請喝飲料</span>
-          </a>
-        `;
-      }
-
-      if (hasBank) {
-        html += `
-          <div class="p-3.5 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 flex items-center justify-between gap-2">
-            <div class="text-left">
-              <div class="text-[11px] font-black text-zinc-500">銀行轉帳（${escapeHtml(SPONSOR_CONFIG.bankCode || '代碼')}）</div>
-              <div class="font-num text-base font-black text-zinc-900 tracking-wider">${escapeHtml(SPONSOR_CONFIG.bankAccount)}</div>
-            </div>
-            <button type="button" onclick="copyBankAccount()" class="px-3 py-2 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-xs font-black text-zinc-900 cursor-pointer shrink-0">
-              複製帳號
-            </button>
-          </div>
-        `;
-      }
-
-      if (!html) {
-        html = `
-          <div class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-dashed border-zinc-400 text-center space-y-1.5">
-            <div class="text-sm font-black text-zinc-800">🎉 謝謝你的心意！</div>
-            <p class="text-xs font-medium text-zinc-600 leading-relaxed">
-              製作人目前尚未填寫收款連結，把這個遊戲分享給更多朋友一起玩就是最棒的支持！
-            </p>
-          </div>
-        `;
-      }
-
-      area.innerHTML = html;
-      document.getElementById('sponsorModal').classList.remove('hidden');
-      playTone(620, 'sine', 0.08, 0.12);
-    };
-
-    window.closeSponsorModal = function () {
-      document.getElementById('sponsorModal').classList.add('hidden');
-    };
-
-    window.copyBankAccount = function () {
-      if (!SPONSOR_CONFIG.bankAccount) return;
-      const tempInput = document.createElement('textarea');
-      tempInput.value = SPONSOR_CONFIG.bankAccount;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('📋 已複製銀行帳號，感謝你的支持！');
-      } catch (e) {}
-      document.body.removeChild(tempInput);
     };
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(window.toastTimeout);
-      window.toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2500);
     }
 
     function escapeHtml(str) {
@@ -2457,462 +484,624 @@
         .replace(/'/g, '&#039;');
     }
 
-    // ==================== 11. 📱 線下聚會（單機傳手機版）完整引擎 ====================
-    const OFFLINE_STORAGE_KEY = 'yeahbby_he_is_a_10_offline_v1';
-    let offlineNewPref = 'male';
+    // ==================== 結束門檻與結算排行榜共用邏輯 ====================
+    function checkWinConditionReached(players, condType, condValue) {
+      if (condType === 'diff' && condValue > 0) {
+        return players.some(p => (p.totalDiff || 0) >= condValue);
+      }
+      if (condType === 'hits' && condValue > 0) {
+        return players.some(p => (p.exactHits || 0) >= condValue);
+      }
+      return false;
+    }
+
+    function formatCondBadgeText(condType, condValue) {
+      if (condType === 'diff' && condValue > 0) return `誤差達 ${condValue} 分結束`;
+      if (condType === 'hits' && condValue > 0) return `神準中 ${condValue} 次獲勝`;
+      return '∞ 無限暢玩';
+    }
+
+    function buildGameOverLeaderboardHTML(players, condType, condValue, rematchFn, backFn) {
+      const ranked = [...players].sort((a, b) => {
+        if (condType === 'hits') {
+          if ((b.exactHits || 0) !== (a.exactHits || 0)) return (b.exactHits || 0) - (a.exactHits || 0);
+          return (a.totalDiff || 0) - (b.totalDiff || 0);
+        }
+        if ((a.totalDiff || 0) !== (b.totalDiff || 0)) return (a.totalDiff || 0) - (b.totalDiff || 0);
+        return (b.exactHits || 0) - (a.exactHits || 0);
+      });
+
+      const rowsHTML = ranked.map((p, idx) => {
+        const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const rowBg = idx === 0 ? 'bg-yellow-300 shadow-[3px_3px_0px_#18181b]' : 'bg-[#fbf7ef]';
+        const isBust = condType === 'diff' && condValue > 0 && (p.totalDiff || 0) >= condValue;
+        const isChamp = idx === 0;
+        return `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-zinc-900 ${rowBg}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${medal}</span>
+              <span class="font-black text-sm sm:text-base text-zinc-900 truncate">${escapeHtml(p.name)}</span>
+              ${isChamp ? '<span class="px-2 py-0.5 rounded bg-zinc-900 text-yellow-300 text-[10px] font-black shrink-0">滿分讀心王</span>' : ''}
+              ${isBust ? '<span class="px-2 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black shrink-0">💥 爆表</span>' : ''}
+            </div>
+            <span class="font-num font-black text-xs sm:text-sm text-zinc-700 shrink-0">
+              🎯 ${p.exactHits || 0}次 / <span class="${isBust ? 'text-rose-600' : 'text-zinc-900'}">差${p.totalDiff || 0}分</span>
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="max-w-lg mx-auto text-center space-y-5 py-3">
+          <div class="space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              🏆 最終結算排行榜（${formatCondBadgeText(condType, condValue)}）
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">本局正式結束！</h3>
+            <p class="text-xs sm:text-sm font-bold text-zinc-500">
+              ${condType === 'hits' ? '🎯 神準次數最多（平手比誤差最少）獲勝！' : '💥 累計誤差最少的人榮獲最終勝利！'}
+            </p>
+          </div>
+          <div class="space-y-2.5">${rowsHTML}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="${rematchFn}()" class="py-3.5 px-5 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-sm sm:text-base cursor-pointer">
+              🔄 同班人馬再戰一局
+            </button>
+            <button type="button" onclick="${backFn}()" class="py-3.5 px-5 rounded-2xl brutal-btn bg-white hover:bg-zinc-100 text-zinc-900 font-black text-sm sm:text-base cursor-pointer">
+              🏠 回到大廳
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 線上多人連線引擎 ====================
+    function getRoomDocRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'he_is_a_10_rooms', code);
+    }
+
+    function getSortedPlayers(roomData) {
+      return Object.values(roomData.players || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    window.handleCreateRoom = async function () {
+      if (!currentUser || !db) {
+        showToast('💡 尚未連線雲端，可先切換「📱 線下聚會（單機版）」直接玩！');
+        return;
+      }
+      const name = document.getElementById('nicknameInput').value.trim();
+      if (!name) { showToast('⚠️ 請先輸入你的暱稱！'); return; }
+
+      const code = generateRoomCode();
+      const uid = currentUser.uid;
+      const initialRoom = {
+        roomCode: code,
+        hostUid: uid,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        phase: 'wheel', // 'wheel' | 'guessing' | 'revealed' | 'game_over'
+        winConditionType: 'diff', // 'diff' | 'hits' | 'none'
+        winConditionValue: 10,
+        spunUids: [],
+        turn: null,
+        players: {
+          [uid]: { uid, name, rounds: 0, exactHits: 0, totalDiff: 0, joinedAt: Date.now() }
+        }
+      };
+
+      try {
+        await setDoc(getRoomDocRef(code), initialRoom);
+        enterOnlineRoom(code);
+        showToast(`🎉 已建立房間 ${code}！`);
+      } catch (e) {
+        console.error(e);
+        showToast('❌ 建立房間失敗');
+      }
+    };
+
+    window.handleJoinRoom = async function (e) {
+      e.preventDefault();
+      if (!currentUser || !db) {
+        showToast('💡 尚未連線雲端，可先切換「📱 線下聚會（單機版）」直接玩！');
+        return;
+      }
+      const name = document.getElementById('nicknameInput').value.trim();
+      if (!name) { showToast('⚠️ 請先輸入你的暱稱！'); return; }
+      const code = document.getElementById('joinRoomCodeInput').value.trim().toUpperCase();
+      if (code.length !== 4) { showToast('⚠️ 請輸入 4 碼房號！'); return; }
+
+      try {
+        const ref = getRoomDocRef(code);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) { showToast(`❌ 找不到房號 ${code}`); return; }
+        const data = snap.data();
+        const uid = currentUser.uid;
+        const exist = data.players?.[uid];
+        await updateDoc(ref, {
+          [`players.${uid}`]: {
+            uid, name,
+            rounds: exist ? (exist.rounds || 0) : 0,
+            exactHits: exist ? (exist.exactHits || 0) : 0,
+            totalDiff: exist ? (exist.totalDiff || 0) : 0,
+            joinedAt: exist ? (exist.joinedAt || Date.now()) : Date.now()
+          },
+          updatedAt: Date.now()
+        });
+        enterOnlineRoom(code);
+      } catch (err) {
+        console.error(err);
+        showToast('❌ 加入失敗');
+      }
+    };
+
+    function enterOnlineRoom(code) {
+      currentRoomCode = code;
+      document.getElementById('lobbyView').classList.add('hidden');
+      document.getElementById('roomView').classList.remove('hidden');
+      document.getElementById('headerRoomControls').classList.remove('hidden');
+      document.getElementById('headerRoomCode').textContent = code;
+      if (roomUnsubscribe) roomUnsubscribe();
+      roomUnsubscribe = onSnapshot(getRoomDocRef(code), (snap) => {
+        if (!snap.exists()) return;
+        currentRoomData = snap.data();
+        renderOnlineRoom();
+      }, (err) => console.error(err));
+    }
+
+    window.copyRoomCodeAndLink = function () {
+      if (!currentRoomCode) return;
+      const ta = document.createElement('textarea');
+      ta.value = `來玩《他是滿分人》！房號：${currentRoomCode}`;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`📋 已複製房號 ${currentRoomCode}`); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+
+    window.setOnlineWinCondition = async function (type, value) {
+      if (!currentUser || !currentRoomCode) return;
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), {
+          winConditionType: type,
+          winConditionValue: value,
+          updatedAt: Date.now()
+        });
+        playTone(580, 'sine', 0.06, 0.1);
+      } catch (e) {}
+    };
+
+    window.spinOnlineWheel = async function () {
+      if (!currentUser || !currentRoomCode || !currentRoomData) return;
+      const players = getSortedPlayers(currentRoomData);
+      if (players.length < 2) { showToast('⚠️ 至少需要 2 人才能轉盤！'); return; }
+      const spun = currentRoomData.spunUids || [];
+      let pool = players.filter(p => !spun.includes(p.uid));
+      let nextSpun = [...spun];
+      if (pool.length === 0) {
+        pool = players;
+        nextSpun = [];
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      nextSpun.push(chosen.uid);
+      const rank = Math.floor(Math.random() * 10) + 1;
+      const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
+      localSelectedGuess = null;
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), {
+          phase: 'guessing',
+          spunUids: nextSpun,
+          turn: {
+            guesserUid: chosen.uid,
+            guesserName: chosen.name,
+            rank,
+            suitSymbol: suit.symbol,
+            isRed: suit.isRed,
+            guessedScore: null
+          },
+          updatedAt: Date.now()
+        });
+        playTone(660, 'sine', 0.12, 0.15);
+      } catch (e) {}
+    };
+
+    window.selectLocalGuessOnline = function (n) {
+      localSelectedGuess = n;
+      playTone(460 + n * 30, 'sine', 0.06, 0.1);
+      renderOnlineRoom();
+    };
+
+    window.submitOnlineGuess = async function () {
+      if (!currentUser || !currentRoomCode || !currentRoomData || !currentRoomData.turn) return;
+      if (localSelectedGuess === null) { showToast('⚠️ 請先選擇 1～10 分！'); return; }
+      const t = currentRoomData.turn;
+      const diff = Math.abs(t.rank - localSelectedGuess);
+      const isExact = diff === 0;
+      const p = currentRoomData.players?.[t.guesserUid] || {};
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), {
+          phase: 'revealed',
+          'turn.guessedScore': localSelectedGuess,
+          [`players.${t.guesserUid}.rounds`]: (p.rounds || 0) + 1,
+          [`players.${t.guesserUid}.exactHits`]: (p.exactHits || 0) + (isExact ? 1 : 0),
+          [`players.${t.guesserUid}.totalDiff`]: (p.totalDiff || 0) + diff,
+          updatedAt: Date.now()
+        });
+        if (isExact) playExactHitFanfare();
+        else playTone(320, 'triangle', 0.18, 0.14);
+      } catch (e) {}
+    };
+
+    window.returnToWheelPhase = async function () {
+      if (!currentUser || !currentRoomCode) return;
+      localSelectedGuess = null;
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), { phase: 'wheel', updatedAt: Date.now() });
+        playTone(480, 'sine', 0.09, 0.12);
+      } catch (e) {}
+    };
+
+    window.showOnlineGameOver = async function () {
+      if (!currentUser || !currentRoomCode) return;
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), { phase: 'game_over', updatedAt: Date.now() });
+        playExactHitFanfare();
+      } catch (e) {}
+    };
+
+    window.rematchOnlineGame = async function () {
+      if (!currentUser || !currentRoomCode || !currentRoomData) return;
+      const players = getSortedPlayers(currentRoomData);
+      const updates = { phase: 'wheel', turn: null, spunUids: [], updatedAt: Date.now() };
+      players.forEach(p => {
+        updates[`players.${p.uid}.rounds`] = 0;
+        updates[`players.${p.uid}.exactHits`] = 0;
+        updates[`players.${p.uid}.totalDiff`] = 0;
+      });
+      try {
+        await updateDoc(getRoomDocRef(currentRoomCode), updates);
+        showToast('🔄 已重置戰績，再戰一局！');
+      } catch (e) {}
+    };
+
+    window.handleResetAllStats = window.rematchOnlineGame;
+
+    function renderOnlineRoom() {
+      if (!currentRoomData || !currentUser) return;
+      const players = getSortedPlayers(currentRoomData);
+      const myUid = currentUser.uid;
+      const isHost = currentRoomData.hostUid === myUid;
+      const phase = currentRoomData.phase || 'wheel';
+      const condType = currentRoomData.winConditionType || 'diff';
+      const condValue = currentRoomData.winConditionValue !== undefined ? currentRoomData.winConditionValue : 10;
+      const t = currentRoomData.turn;
+
+      document.getElementById('roomPlayerCount').textContent = players.length;
+      document.getElementById('resetScoresBtn').classList.toggle('hidden', !isHost);
+
+      document.getElementById('playersStripList').innerHTML = players.map(p => {
+        const isMe = p.uid === myUid;
+        const isGuesser = t && phase !== 'wheel' && phase !== 'game_over' && p.uid === t.guesserUid;
+        const hasSpun = (currentRoomData.spunUids || []).includes(p.uid);
+        const hits = p.exactHits || 0;
+        const diff = p.totalDiff || 0;
+        let statText = `🎯 ${hits}次 / 差${diff}分`;
+        if (condType === 'diff' && condValue > 0) statText = `🎯 ${hits}次 / <span class="${diff >= condValue ? 'text-rose-600 font-black' : ''}">差${diff}/${condValue}分</span>`;
+        if (condType === 'hits' && condValue > 0) statText = `🎯 <span class="${hits >= condValue ? 'text-emerald-700 font-black' : ''}">${hits}/${condValue}次</span> / 差${diff}分`;
+        return `
+          <div class="p-2.5 sm:p-3 rounded-2xl border-2 border-zinc-900 ${isGuesser ? 'bg-amber-200 shadow-[3px_3px_0px_#18181b]' : 'bg-[#fbf7ef]'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black text-xs sm:text-sm text-zinc-900 truncate">${escapeHtml(p.name)}</span>
+              ${isMe ? '<span class="text-[10px] font-black px-1 rounded bg-zinc-900 text-yellow-300 shrink-0">你</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-zinc-900/15 text-[11px] font-bold text-zinc-700">
+              <span>${statText}</span>
+              ${isGuesser ? '<span class="text-rose-600 font-black">猜題中</span>' : hasSpun ? '<span class="text-zinc-400">已抽</span>' : '<span class="text-emerald-700">待抽</span>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const stage = document.getElementById('mainGameStage');
+
+      if (phase === 'game_over') {
+        stage.innerHTML = buildGameOverLeaderboardHTML(players, condType, condValue, 'rematchOnlineGame', 'openLeaveConfirmModal');
+        return;
+      }
+
+      if (phase === 'wheel') {
+        const condOptions = [
+          { type: 'diff', val: 5, label: '誤差 5分' },
+          { type: 'diff', val: 10, label: '誤差 10分' },
+          { type: 'diff', val: 15, label: '誤差 15分' },
+          { type: 'hits', val: 2, label: '神準 2次' },
+          { type: 'hits', val: 3, label: '神準 3次' },
+          { type: 'none', val: 0, label: '∞ 無限' }
+        ];
+        const condBtnsHTML = condOptions.map(opt => {
+          const active = condType === opt.type && Number(condValue) === opt.val;
+          return `<button type="button" onclick="setOnlineWinCondition('${opt.type}', ${opt.val})" class="py-1.5 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer ${active ? 'bg-yellow-300 text-zinc-900' : 'bg-white text-zinc-600'}">${opt.label}</button>`;
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="max-w-xl mx-auto text-center space-y-5 py-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              🎡 全體同步轉盤（${formatCondBadgeText(condType, condValue)}）
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">抽出這回合的猜題者！</h3>
+            <div class="p-3 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-2 text-left">
+              <div class="text-[11px] font-black text-zinc-700">🏁 結束門檻設定（點擊切換）：</div>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${condBtnsHTML}</div>
+            </div>
+            <button type="button" onclick="spinOnlineWheel()" ${players.length < 2 ? 'disabled' : ''} class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+              ${players.length < 2 ? '至少需要 2 位玩家...' : '🎰 隨機抽出猜題者＆盲抽撲克牌！'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (phase === 'guessing' && t) {
+        const amGuesser = t.guesserUid === myUid;
+        const cardColor = t.isRed ? 'text-rose-600' : 'text-zinc-900';
+        const guessBtns = Array.from({ length: 10 }, (_, i) => i + 1).map(n => `
+          <button type="button" onclick="selectLocalGuessOnline(${n})" class="py-3 rounded-xl brutal-btn font-num font-black text-base cursor-pointer ${localSelectedGuess === n ? 'bg-yellow-300 text-zinc-900' : 'bg-white text-zinc-800'}">${n}</button>
+        `).join('');
+
+        stage.innerHTML = `
+          <div class="max-w-lg mx-auto text-center space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              本回合猜題者：${escapeHtml(t.guesserName)}
+            </span>
+            ${amGuesser ? `
+              <div class="w-36 h-48 mx-auto rounded-3xl bg-zinc-900 border-3 border-zinc-900 shadow-[6px_6px_0px_#fde047] flex flex-col items-center justify-center text-yellow-300">
+                <div class="text-4xl">❓</div>
+                <div class="text-xs font-black mt-2">牌面已隱藏</div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-zinc-600">聽完大家編的缺點後，猜猜你是幾分：</p>
+              <div class="grid grid-cols-5 gap-2">${guessBtns}</div>
+              <button type="button" onclick="submitOnlineGuess()" class="w-full py-4 rounded-2xl brutal-btn bg-emerald-400 text-zinc-900 font-black text-base cursor-pointer">
+                ✅ 鎖定猜測並揭曉！
+              </button>
+            ` : `
+              <div class="w-36 h-48 mx-auto rounded-3xl bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181b] flex flex-col items-center justify-center ${cardColor}">
+                <div class="text-2xl">${t.suitSymbol}</div>
+                <div class="font-num font-black text-6xl">${t.rank}</div>
+                <div class="text-2xl">${t.suitSymbol}</div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-zinc-600">快根據「<strong class="text-rose-600">${t.rank} 分</strong>」編一個缺點考【${escapeHtml(t.guesserName)}】！</p>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      if (phase === 'revealed' && t) {
+        const diff = Math.abs(t.rank - t.guessedScore);
+        const isExact = diff === 0;
+        const reached = checkWinConditionReached(players, condType, condValue);
+        stage.innerHTML = `
+          <div class="max-w-lg mx-auto text-center space-y-5">
+            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">🎉 答案揭曉！</h3>
+            <div class="p-5 rounded-2xl border-2 border-zinc-900 space-y-2 ${isExact ? 'bg-yellow-300 text-zinc-900' : 'bg-[#fbf7ef] text-zinc-900'}">
+              <div class="flex items-center justify-center gap-4 text-sm sm:text-base font-black">
+                <span>實際牌面：<strong class="font-num text-xl text-rose-600">${t.rank}</strong> 分</span>
+                <span>｜</span>
+                <span>猜測分數：<strong class="font-num text-xl text-sky-700">${t.guessedScore}</strong> 分</span>
+              </div>
+              <p class="text-sm sm:text-base font-black">
+                ${isExact ? `🔥 太扯啦！誤差 0 分完全命中，【${escapeHtml(t.guesserName)}】神準次數 +1！` : `📊 本回合誤差了 <span class="text-rose-600">${diff} 分</span>（已計入戰績榜）`}
+              </p>
+            </div>
+            ${reached ? `
+              <button type="button" onclick="showOnlineGameOver()" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+                🏆 已達結束門檻！查看最終結算排行榜
+              </button>
+            ` : `
+              <button type="button" onclick="returnToWheelPhase()" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+                🎡 回到幸運轉盤，抽下一位玩家！
+              </button>
+            `}
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 線下聚會單機版引擎 ====================
     let offlineState = {
-      players: [], // { id, name, targetPref, rounds, exactHits, totalDiff }
+      players: [],
+      winConditionType: 'diff',
+      winConditionValue: 10,
       spunIds: [],
-      noRepeatSpun: true,
-      remainingDeck: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      phase: 'wheel', // 'wheel' | 'blind_wait' | 'peek' | 'guessing' | 'revealed'
-      isSpinning: false,
-      wheelAngle: 0,
-      turn: null, // { guesserId, guesserName, targetPref, rank, suitSymbol, isRed, guessedScore }
+      phase: 'wheel', // 'wheel' | 'peek' | 'guessing' | 'revealed' | 'game_over'
+      turn: null,
       selectedGuess: null
     };
 
-    function loadOfflinePlayersFromStorage() {
+    function loadOfflinePlayers() {
       try {
-        const raw = localStorage.getItem(OFFLINE_STORAGE_KEY);
+        const raw = localStorage.getItem(OFFLINE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.players)) {
-            offlineState.players = parsed.players;
-          }
+          if (Array.isArray(parsed)) offlineState.players = parsed;
         }
       } catch (e) {}
-
       if (offlineState.players.length === 0) {
         offlineState.players = [
-          { id: 101, name: '小美', targetPref: 'male', rounds: 0, exactHits: 0, totalDiff: 0 },
-          { id: 102, name: '阿哲', targetPref: 'female', rounds: 0, exactHits: 0, totalDiff: 0 },
-          { id: 103, name: '婷婷', targetPref: 'male', rounds: 0, exactHits: 0, totalDiff: 0 },
-          { id: 104, name: '凱文', targetPref: 'female', rounds: 0, exactHits: 0, totalDiff: 0 }
+          { id: 1, name: '阿哲', rounds: 0, exactHits: 0, totalDiff: 0 },
+          { id: 2, name: '小美', rounds: 0, exactHits: 0, totalDiff: 0 },
+          { id: 3, name: '凱文', rounds: 0, exactHits: 0, totalDiff: 0 },
+          { id: 4, name: '婷婷', rounds: 0, exactHits: 0, totalDiff: 0 }
         ];
-        saveOfflinePlayersToStorage();
       }
     }
 
     function saveOfflinePlayersToStorage() {
-      try {
-        localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify({
-          players: offlineState.players
-        }));
-      } catch (e) {}
+      try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(offlineState.players)); } catch (e) {}
     }
-
-    window.switchLobbyTab = function (tab) {
-      const onlineBtn = document.getElementById('tabOnlineModeBtn');
-      const offlineBtn = document.getElementById('tabOfflineModeBtn');
-      const onlinePanel = document.getElementById('onlineLobbyPanel');
-      const offlinePanel = document.getElementById('offlineLobbyPanel');
-
-      if (tab === 'online') {
-        onlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-yellow-300 text-zinc-900 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer';
-        offlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer';
-        onlinePanel.classList.remove('hidden');
-        offlinePanel.classList.add('hidden');
-      } else {
-        offlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-emerald-400 text-zinc-900 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer';
-        onlineBtn.className = 'py-3.5 px-4 rounded-2xl brutal-btn bg-white text-zinc-600 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer';
-        offlinePanel.classList.remove('hidden');
-        onlinePanel.classList.add('hidden');
-        renderOfflineLobbyPlayers();
-      }
-      playTone(580, 'sine', 0.06, 0.1);
-    };
-
-    window.toggleOfflineNewPref = function () {
-      offlineNewPref = offlineNewPref === 'male' ? 'female' : 'male';
-      const btn = document.getElementById('offlineNewPrefBtn');
-      if (offlineNewPref === 'male') {
-        btn.className = 'px-3.5 py-2.5 rounded-xl brutal-btn bg-sky-300 text-zinc-900 text-xs font-black cursor-pointer shrink-0';
-        btn.textContent = '🤵 滿分男';
-      } else {
-        btn.className = 'px-3.5 py-2.5 rounded-xl brutal-btn bg-pink-300 text-zinc-900 text-xs font-black cursor-pointer shrink-0';
-        btn.textContent = '💃 滿分女';
-      }
-    };
 
     window.addOfflinePlayer = function (e) {
       e.preventDefault();
       const input = document.getElementById('offlinePlayerInput');
       const name = input.value.trim();
       if (!name) return;
-      if (offlineState.players.some(p => p.name === name)) {
-        showToast(`⚠️「${name}」已經在名單中囉！`);
-        return;
-      }
-      offlineState.players.push({
-        id: Date.now() + Math.random(),
-        name,
-        targetPref: offlineNewPref,
-        rounds: 0,
-        exactHits: 0,
-        totalDiff: 0
-      });
+      offlineState.players.push({ id: Date.now() + Math.random(), name, rounds: 0, exactHits: 0, totalDiff: 0 });
       input.value = '';
       saveOfflinePlayersToStorage();
       renderOfflineLobbyPlayers();
-      playTone(620, 'sine', 0.06, 0.1);
-    };
-
-    window.toggleOfflinePlayerPref = function (id) {
-      const p = offlineState.players.find(item => item.id === id);
-      if (!p) return;
-      p.targetPref = p.targetPref === 'male' ? 'female' : 'male';
-      saveOfflinePlayersToStorage();
-      renderOfflineLobbyPlayers();
-      if (!document.getElementById('offlineGameView').classList.contains('hidden')) {
-        renderOfflineGame();
-      }
-      playTone(540, 'sine', 0.06, 0.1);
     };
 
     window.removeOfflinePlayer = function (id) {
-      offlineState.players = offlineState.players.filter(item => item.id !== id);
+      offlineState.players = offlineState.players.filter(p => p.id !== id);
       saveOfflinePlayersToStorage();
       renderOfflineLobbyPlayers();
     };
 
     window.fillOfflineSamplePlayers = function () {
-      const samples = [
-        { name: '小美', targetPref: 'male' },
-        { name: '阿哲', targetPref: 'female' },
-        { name: '婷婷', targetPref: 'male' },
-        { name: '凱文', targetPref: 'female' }
-      ];
-      samples.forEach(s => {
-        if (!offlineState.players.some(p => p.name === s.name)) {
-          offlineState.players.push({
-            id: Date.now() + Math.random(),
-            name: s.name,
-            targetPref: s.targetPref,
-            rounds: 0,
-            exactHits: 0,
-            totalDiff: 0
-          });
+      ['阿哲', '小美', '凱文', '婷婷'].forEach(name => {
+        if (!offlineState.players.some(p => p.name === name)) {
+          offlineState.players.push({ id: Date.now() + Math.random(), name, rounds: 0, exactHits: 0, totalDiff: 0 });
         }
       });
       saveOfflinePlayersToStorage();
       renderOfflineLobbyPlayers();
-      showToast('✨ 已補入範例玩家！');
     };
 
     function renderOfflineLobbyPlayers() {
       const countEl = document.getElementById('offlineLobbyCount');
       const listEl = document.getElementById('offlineLobbyPlayerList');
       if (!countEl || !listEl) return;
-
       countEl.textContent = offlineState.players.length;
-      if (offlineState.players.length === 0) {
-        listEl.innerHTML = `<div class="col-span-full text-center py-4 text-xs font-bold text-zinc-400">請輸入至少 2 位現場玩家名字</div>`;
-        return;
-      }
-
-      listEl.innerHTML = offlineState.players.map((p, idx) => {
-        const isMale = p.targetPref === 'male';
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fbf7ef] border-2 border-zinc-900">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-num text-xs font-black text-zinc-400">${idx + 1}.</span>
-              <span class="font-black text-sm text-zinc-900 truncate">${escapeHtml(p.name)}</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onclick="toggleOfflinePlayerPref(${p.id})"
-                class="px-2 py-0.5 rounded-lg border border-zinc-900 text-[11px] font-black cursor-pointer ${
-                  isMale ? 'bg-sky-300 text-zinc-900' : 'bg-pink-300 text-zinc-900'
-                }"
-              >
-                ${isMale ? '🤵 男' : '💃 女'}
-              </button>
-              <button
-                type="button"
-                onclick="removeOfflinePlayer(${p.id})"
-                class="w-6 h-6 rounded-lg bg-white hover:bg-rose-200 border border-zinc-900 text-xs font-black text-zinc-700 cursor-pointer"
-              >✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = offlineState.players.map((p, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fbf7ef] border-2 border-zinc-900">
+          <span class="font-black text-sm text-zinc-900 truncate">${idx + 1}. ${escapeHtml(p.name)}</span>
+          <button type="button" onclick="removeOfflinePlayer(${p.id})" class="w-6 h-6 rounded-lg bg-white border border-zinc-900 text-xs font-black cursor-pointer">✕</button>
+        </div>
+      `).join('');
     }
 
-    window.startOfflineGame = function () {
-      if (offlineState.players.length < 2) {
-        showToast('⚠️ 線下聚會至少需要 2 位玩家喔！');
-        return;
+    window.setOfflineWinCondition = function (type, value) {
+      offlineState.winConditionType = type;
+      offlineState.winConditionValue = value;
+      const container = document.getElementById('offlineWinCondBtns');
+      if (container) {
+        container.querySelectorAll('button').forEach(btn => {
+          const active = btn.dataset.cond === `${type}:${value}`;
+          btn.className = `py-2 px-1 rounded-xl brutal-btn text-[11px] font-black cursor-pointer ${active ? 'bg-yellow-300 text-zinc-900' : 'bg-white text-zinc-600'}`;
+        });
       }
-      offlineState.phase = 'wheel';
-      offlineState.isSpinning = false;
-      offlineState.turn = null;
-      offlineState.selectedGuess = null;
-      pushViewHistoryState('offline');
+      playTone(580, 'sine', 0.06, 0.1);
+    };
 
+    window.startOfflineGame = function () {
+      if (offlineState.players.length < 2) { showToast('⚠️ 至少需要 2 位玩家！'); return; }
+      offlineState.phase = 'wheel';
       document.getElementById('lobbyView').classList.add('hidden');
-      document.getElementById('roomView').classList.add('hidden');
       document.getElementById('offlineGameView').classList.remove('hidden');
       document.getElementById('connectionBadge').classList.add('hidden');
       document.getElementById('headerOfflineControls').classList.remove('hidden');
-      document.getElementById('headerModeBadge').textContent = '📱 線下單機版';
-
       renderOfflineGame();
-      playTone(660, 'sine', 0.1, 0.14);
     };
 
     window.exitOfflineMode = function () {
       document.getElementById('offlineGameView').classList.add('hidden');
       document.getElementById('headerOfflineControls').classList.add('hidden');
       document.getElementById('connectionBadge').classList.remove('hidden');
-      document.getElementById('headerModeBadge').textContent = '線上＋線下雙模式';
       document.getElementById('lobbyView').classList.remove('hidden');
     };
 
     window.resetOfflineStats = function () {
-      offlineState.players.forEach(p => {
-        p.rounds = 0;
-        p.exactHits = 0;
-        p.totalDiff = 0;
-      });
+      offlineState.players.forEach(p => { p.rounds = 0; p.exactHits = 0; p.totalDiff = 0; });
       offlineState.spunIds = [];
       saveOfflinePlayersToStorage();
       renderOfflineGame();
-      showToast('📊 已重置線下玩家戰績！');
+      showToast('📊 已重置線下戰績！');
     };
 
-    window.toggleOfflineNoRepeat = function () {
-      offlineState.noRepeatSpun = !offlineState.noRepeatSpun;
+    window.rematchOfflineGame = function () {
+      offlineState.players.forEach(p => { p.rounds = 0; p.exactHits = 0; p.totalDiff = 0; });
+      offlineState.spunIds = [];
+      offlineState.phase = 'wheel';
+      offlineState.turn = null;
+      offlineState.selectedGuess = null;
+      saveOfflinePlayersToStorage();
       renderOfflineGame();
+      showToast('🔄 已重置戰績，再戰一局！');
     };
 
-    window.toggleOfflineInspiration = function () {
-      const content = document.getElementById('offlineInspirationContent');
-      const arrow = document.getElementById('offlineInspirationArrow');
-      const isHidden = content.classList.contains('hidden');
-      content.classList.toggle('hidden', !isHidden);
-      arrow.textContent = isHidden ? '▲ 收合' : '▼ 展開';
+    window.setOfflinePhase = function (phase) {
+      offlineState.phase = phase;
+      if (phase === 'game_over') playExactHitFanfare();
+      renderOfflineGame();
     };
 
     window.spinOfflineWheel = function () {
-      if (offlineState.isSpinning || offlineState.players.length === 0) return;
-
       const players = offlineState.players;
-      let eligible = players;
-      let resetSpun = false;
-      const spunSet = new Set(offlineState.spunIds);
-
-      if (offlineState.noRepeatSpun) {
-        const unspun = players.filter(p => !spunSet.has(p.id));
-        if (unspun.length > 0) {
-          eligible = unspun;
-        } else {
-          eligible = players;
-          resetSpun = true;
-        }
+      let pool = players.filter(p => !offlineState.spunIds.includes(p.id));
+      if (pool.length === 0) {
+        pool = players;
+        offlineState.spunIds = [];
       }
-
-      const chosen = eligible[Math.floor(Math.random() * eligible.length)];
-      const winnerIndex = players.findIndex(p => p.id === chosen.id);
-      offlineState.spunIds = resetSpun ? [chosen.id] : Array.from(new Set([...spunSet, chosen.id]));
-
-      // 抽一張牌
-      if (offlineState.remainingDeck.length === 0) {
-        offlineState.remainingDeck = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      }
-      const dIdx = Math.floor(Math.random() * offlineState.remainingDeck.length);
-      const drawnRank = offlineState.remainingDeck.splice(dIdx, 1)[0];
-      const drawnSuit = SUITS[Math.floor(Math.random() * SUITS.length)];
-
-      offlineState.turn = {
-        guesserId: chosen.id,
-        guesserName: chosen.name,
-        targetPref: chosen.targetPref,
-        rank: drawnRank,
-        suitSymbol: drawnSuit.symbol,
-        isRed: drawnSuit.isRed,
-        guessedScore: null
-      };
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      offlineState.spunIds.push(chosen.id);
+      const rank = Math.floor(Math.random() * 10) + 1;
+      const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
+      offlineState.turn = { guesserId: chosen.id, guesserName: chosen.name, rank, suitSymbol: suit.symbol, isRed: suit.isRed, guessedScore: null };
       offlineState.selectedGuess = null;
-      offlineState.isSpinning = true;
-      renderOfflineGame();
-
-      const sliceAngle = (2 * Math.PI) / players.length;
-      const sliceCenter = winnerIndex * sliceAngle + sliceAngle / 2;
-      const jitter = (Math.random() - 0.5) * sliceAngle * 0.55;
-      const targetMod = (((-Math.PI / 2 - (sliceCenter + jitter)) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-
-      const startAngle = offlineState.wheelAngle % (2 * Math.PI);
-      let deltaMod = (targetMod - startAngle) % (2 * Math.PI);
-      if (deltaMod < 0) deltaMod += 2 * Math.PI;
-      const totalRot = (5 + Math.floor(Math.random() * 2)) * 2 * Math.PI + deltaMod;
-
-      const duration = 3000;
-      const startTime = performance.now();
-      let lastTick = -1;
-
-      function stepWheel(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        offlineState.wheelAngle = startAngle + totalRot * eased;
-
-        const canvas = document.getElementById('offlineWheelCanvas');
-        if (canvas) {
-          drawWheelOnSpecificCanvas(canvas, players, offlineState.wheelAngle);
-        }
-
-        const norm = (((-Math.PI / 2 - offlineState.wheelAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-        const idx = Math.floor(norm / sliceAngle);
-        if (idx !== lastTick) {
-          lastTick = idx;
-          playWheelTickSound();
-        }
-
-        if (progress < 1) {
-          requestAnimationFrame(stepWheel);
-        } else {
-          offlineState.isSpinning = false;
-          offlineState.phase = 'blind_wait';
-          playWheelWinSound();
-          renderOfflineGame();
-        }
-      }
-
-      requestAnimationFrame(stepWheel);
-    };
-
-    function drawWheelOnSpecificCanvas(canvas, players, angleRad) {
-      const ctx = canvas.getContext('2d');
-      const size = canvas.width;
-      const center = size / 2;
-      const radius = center - 8;
-      ctx.clearRect(0, 0, size, size);
-      if (players.length === 0) return;
-
-      const sliceAngle = (2 * Math.PI) / players.length;
-      players.forEach((player, i) => {
-        const startAngle = angleRad + i * sliceAngle;
-        const endAngle = startAngle + sliceAngle;
-        ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, startAngle, endAngle);
-        ctx.closePath();
-        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#18181b';
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(center, center);
-        ctx.rotate(startAngle + sliceAngle / 2);
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#18181b';
-        const fontSize = players.length > 8 ? 15 : players.length > 5 ? 18 : 22;
-        ctx.font = `900 ${fontSize}px "Noto Sans TC", sans-serif`;
-        const label = player.name.length > 8 ? player.name.slice(0, 7) + '…' : player.name;
-        ctx.fillText(label, radius - 22, 0);
-        ctx.restore();
-      });
-
-      ctx.beginPath();
-      ctx.arc(center, center, 28, 0, 2 * Math.PI);
-      ctx.fillStyle = '#18181b';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#fde047';
-      ctx.stroke();
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = '900 13px "Space Grotesk", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('10/10', center, center);
-    }
-
-    window.setOfflinePhase = function (nextPhase) {
-      offlineState.phase = nextPhase;
-      playTone(nextPhase === 'peek' ? 640 : 420, 'sine', 0.08, 0.12);
+      offlineState.phase = 'peek';
+      playTone(660, 'sine', 0.12, 0.15);
       renderOfflineGame();
     };
 
-    window.redrawOfflineCard = function () {
-      if (!offlineState.turn) return;
-      if (offlineState.remainingDeck.length === 0) {
-        offlineState.remainingDeck = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      }
-      const dIdx = Math.floor(Math.random() * offlineState.remainingDeck.length);
-      offlineState.turn.rank = offlineState.remainingDeck.splice(dIdx, 1)[0];
-      const s = SUITS[Math.floor(Math.random() * SUITS.length)];
-      offlineState.turn.suitSymbol = s.symbol;
-      offlineState.turn.isRed = s.isRed;
-      offlineState.phase = 'blind_wait';
-      offlineState.selectedGuess = null;
-      renderOfflineGame();
-      showToast('🔄 已重抽一張新牌！請確認當事人閉眼後再偷看');
-    };
-
-    window.selectOfflineGuess = function (num) {
-      offlineState.selectedGuess = num;
-      playTone(520 + num * 25, 'sine', 0.06, 0.11);
+    window.selectOfflineGuess = function (n) {
+      offlineState.selectedGuess = n;
+      playTone(460 + n * 30, 'sine', 0.06, 0.1);
       renderOfflineGame();
     };
 
-    window.revealOfflineAnswer = function () {
-      if (!offlineState.turn) return;
-      if (offlineState.selectedGuess === null) {
-        showToast('⚠️ 請先在手機上點選 1～10 的猜測分數！');
-        return;
-      }
+    window.submitOfflineGuess = function () {
+      if (offlineState.selectedGuess === null) { showToast('⚠️ 請先選擇 1～10 分！'); return; }
       const t = offlineState.turn;
       t.guessedScore = offlineState.selectedGuess;
       const diff = Math.abs(t.rank - t.guessedScore);
-      const p = offlineState.players.find(item => item.id === t.guesserId);
+      const isExact = diff === 0;
+      const p = offlineState.players.find(x => x.id === t.guesserId);
       if (p) {
         p.rounds += 1;
+        if (isExact) p.exactHits += 1;
         p.totalDiff += diff;
-        if (diff === 0) p.exactHits += 1;
-        saveOfflinePlayersToStorage();
       }
+      saveOfflinePlayersToStorage();
       offlineState.phase = 'revealed';
-      if (diff === 0) playExactHitFanfare();
-      else playWheelWinSound();
+      if (isExact) playExactHitFanfare();
+      else playTone(320, 'triangle', 0.18, 0.14);
       renderOfflineGame();
     };
 
     function renderOfflineGame() {
       const players = offlineState.players;
       document.getElementById('offlineRoomCount').textContent = players.length;
-
-      const spunSet = new Set(offlineState.spunIds);
-      const activeId = offlineState.phase !== 'wheel' ? offlineState.turn?.guesserId : null;
+      const ct = offlineState.winConditionType;
+      const cv = offlineState.winConditionValue;
+      const t = offlineState.turn;
 
       document.getElementById('offlinePlayersStrip').innerHTML = players.map(p => {
-        const isActive = p.id === activeId;
-        const isMale = p.targetPref === 'male';
-        const hasSpun = offlineState.noRepeatSpun && spunSet.has(p.id);
-
+        const isActive = t && offlineState.phase !== 'wheel' && offlineState.phase !== 'game_over' && p.id === t.guesserId;
+        const hasSpun = offlineState.spunIds.includes(p.id);
+        let statText = `🎯 ${p.exactHits}次 / 差${p.totalDiff}分`;
+        if (ct === 'diff' && cv > 0) statText = `🎯 ${p.exactHits}次 / <span class="${p.totalDiff >= cv ? 'text-rose-600 font-black' : ''}">差${p.totalDiff}/${cv}分</span>`;
+        if (ct === 'hits' && cv > 0) statText = `🎯 <span class="${p.exactHits >= cv ? 'text-emerald-700 font-black' : ''}">${p.exactHits}/${cv}次</span> / 差${p.totalDiff}分`;
         return `
-          <div class="p-3 rounded-2xl border-2 border-zinc-900 flex flex-col justify-between ${
-            isActive ? 'bg-yellow-300 shadow-[3px_3px_0px_#18181b]' : 'bg-[#fbf7ef]'
-          }">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-black text-sm text-zinc-900 truncate">${escapeHtml(p.name)}</span>
-              <button
-                type="button"
-                onclick="toggleOfflinePlayerPref(${p.id})"
-                class="text-[10px] font-black px-1.5 py-0.5 rounded border border-zinc-900 cursor-pointer shrink-0 ${
-                  isMale ? 'bg-sky-300 text-zinc-900' : 'bg-pink-300 text-zinc-900'
-                }"
-                title="點擊切換男／女"
-              >
-                ${isMale ? '男' : '女'}
-              </button>
-            </div>
+          <div class="p-2.5 sm:p-3 rounded-2xl border-2 border-zinc-900 ${isActive ? 'bg-amber-200 shadow-[3px_3px_0px_#18181b]' : 'bg-[#fbf7ef]'}">
+            <div class="font-black text-xs sm:text-sm text-zinc-900 truncate">${escapeHtml(p.name)}</div>
             <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-zinc-900/15 text-[11px] font-bold text-zinc-700">
-              <span>🎯 ${p.exactHits}次 / 差${p.totalDiff}分</span>
+              <span>${statText}</span>
               ${isActive ? '<span class="text-rose-600 font-black">猜題中</span>' : hasSpun ? '<span class="text-zinc-400">已抽</span>' : '<span class="text-emerald-700">待抽</span>'}
             </div>
           </div>
@@ -2922,178 +1111,72 @@
       const stage = document.getElementById('offlineMainStage');
       const phase = offlineState.phase;
 
-      // 1. 線下轉盤階段
+      if (phase === 'game_over') {
+        stage.innerHTML = buildGameOverLeaderboardHTML(players, ct, cv, 'rematchOfflineGame', 'exitOfflineMode');
+        return;
+      }
+
       if (phase === 'wheel') {
         stage.innerHTML = `
-          <div class="max-w-xl mx-auto text-center space-y-5">
-            <div class="space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-emerald-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
-                🎡 線下聚會幸運轉盤
-              </span>
-              <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">
-                把手機放桌中央，轉出本輪猜題者！
-              </h3>
-            </div>
-
-            <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto my-2 select-none">
-              <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_3px_0_#18181b]">
-                <svg width="36" height="36" viewBox="0 0 36 36">
-                  <polygon points="18,34 4,4 32,4" fill="#fb7185" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <canvas id="offlineWheelCanvas" width="360" height="360" class="w-full h-full rounded-full wheel-frame bg-white"></canvas>
-            </div>
-
-            <div class="space-y-3 pt-1">
-              <button
-                type="button"
-                onclick="spinOfflineWheel()"
-                ${offlineState.isSpinning ? 'disabled' : ''}
-                class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
-              >
-                <span>🎡</span>
-                <span>${offlineState.isSpinning ? '轉動中...' : '轉動輪盤抽人！'}</span>
-              </button>
-
-              <div>
-                <button
-                  type="button"
-                  onclick="toggleOfflineNoRepeat()"
-                  class="px-3.5 py-1.5 rounded-xl border-2 border-zinc-900 text-xs font-black cursor-pointer ${
-                    offlineState.noRepeatSpun ? 'bg-sky-300 text-zinc-900' : 'bg-white text-zinc-500'
-                  }"
-                >
-                  ${offlineState.noRepeatSpun ? '☑️ 本輪抽過的人不重複抽' : '⬜ 允許重複抽到同一人'}
-                </button>
-              </div>
-            </div>
+          <div class="max-w-xl mx-auto text-center space-y-5 py-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              🎡 線下聚會幸運轉盤（${formatCondBadgeText(ct, cv)}）
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">抽出本回合猜題者！</h3>
+            <button type="button" onclick="spinOfflineWheel()" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+              🎰 轉動轉盤，抽下一位！
+            </button>
           </div>
         `;
-        drawWheelOnSpecificCanvas(document.getElementById('offlineWheelCanvas'), players, offlineState.wheelAngle);
         return;
       }
 
-      const t = offlineState.turn;
-      if (!t) return;
-      const safeName = escapeHtml(t.guesserName);
-      const isMale = t.targetPref === 'male';
-      const subjectText = isMale ? '他是個滿分男' : '她是個滿分女';
-
-      // 2. 傳手機防偷看階段（blind_wait / peek / guessing）
-      if (phase === 'blind_wait' || phase === 'peek' || phase === 'guessing') {
-        const showFront = phase === 'peek';
-
-        let bannerHTML = '';
-        let controlsHTML = '';
-
-        if (phase === 'blind_wait') {
-          bannerHTML = `<div class="p-3.5 rounded-2xl border-2 border-zinc-900 bg-rose-300 text-zinc-900 text-center text-sm sm:text-base font-black">⚠️ 請【${safeName}】先閉眼或轉頭，其他人拿手機偷看點數！</div>`;
-          controlsHTML = `
-            <button type="button" onclick="setOfflinePhase('peek')" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
-              👁️ 確認已閉眼，翻牌給出題者看
-            </button>
-          `;
-        } else if (phase === 'peek') {
-          bannerHTML = `<div class="p-3.5 rounded-2xl border-2 border-zinc-900 bg-emerald-300 text-zinc-900 text-center text-sm sm:text-base font-black">👀 記住點數後，按下方「蓋牌」再把手機傳給【${safeName}】！</div>`;
-          controlsHTML = `
-            <button type="button" onclick="setOfflinePhase('guessing')" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
-              🙈 蓋牌！請【${safeName}】睜眼並接過手機
-            </button>
-          `;
-        } else if (phase === 'guessing') {
-          const numBtns = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => {
-            const isPicked = offlineState.selectedGuess === num;
-            return `
-              <button
-                type="button"
-                onclick="selectOfflineGuess(${num})"
-                class="h-11 rounded-xl brutal-btn font-num font-black text-base cursor-pointer ${
-                  isPicked ? 'bg-yellow-300 text-zinc-900 ring-2 ring-zinc-900 scale-105' : 'bg-white hover:bg-zinc-100 text-zinc-900'
-                }"
-              >${num}</button>
-            `;
-          }).join('');
-
-          bannerHTML = `<div class="p-3.5 rounded-2xl border-2 border-zinc-900 bg-sky-300 text-zinc-900 text-center text-sm sm:text-base font-black">🗣️ 【${safeName}】請聽大家描述「${subjectText}」，在下方點選你猜幾分！</div>`;
-          controlsHTML = `
-            <div class="p-4 rounded-2xl bg-[#fbf7ef] border-2 border-zinc-900 space-y-3">
-              <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">${numBtns}</div>
-              <div class="flex gap-2">
-                <button type="button" onclick="setOfflinePhase('peek')" class="px-3.5 py-3.5 rounded-xl brutal-btn bg-white text-zinc-700 font-black text-xs cursor-pointer shrink-0">
-                  👁️ 再偷看
-                </button>
-                <button type="button" onclick="revealOfflineAnswer()" class="flex-1 py-3.5 px-5 rounded-xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-sm sm:text-base cursor-pointer">
-                  ✨ 鎖定分數並全場揭曉！
-                </button>
-              </div>
-            </div>
-          `;
-        }
-
+      if (phase === 'peek' && t) {
+        const cardColor = t.isRed ? 'text-rose-600' : 'text-zinc-900';
         stage.innerHTML = `
-          <div class="max-w-xl mx-auto space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-zinc-900/15">
-              <span class="px-3.5 py-1 rounded-full border-2 border-zinc-900 text-xs sm:text-sm font-black ${isMale ? 'bg-sky-300 text-zinc-900' : 'bg-pink-300 text-zinc-900'}">
-                ${isMale ? '🤵 主題：他是個滿分男' : '💃 主題：她是個滿分女'}
-              </span>
-              <div class="flex gap-2">
-                <button type="button" onclick="redrawOfflineCard()" class="px-3 py-1 rounded-xl brutal-btn bg-white text-xs font-black text-zinc-900 cursor-pointer">🔄 重抽牌</button>
-                <button type="button" onclick="setOfflinePhase('wheel')" class="px-3 py-1 rounded-xl brutal-btn bg-white text-xs font-black text-zinc-600 cursor-pointer">🎡 回轉盤</button>
-              </div>
+          <div class="max-w-lg mx-auto text-center space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              🙈 【${escapeHtml(t.guesserName)}】請先閉眼轉頭！
+            </span>
+            <div class="w-36 h-48 mx-auto rounded-3xl bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181b] flex flex-col items-center justify-center ${cardColor}">
+              <div class="text-2xl">${t.suitSymbol}</div>
+              <div class="font-num font-black text-6xl">${t.rank}</div>
+              <div class="text-2xl">${t.suitSymbol}</div>
             </div>
-
-            <div class="text-center">
-              <div class="text-xs font-black text-zinc-500">本輪猜題者</div>
-              <h3 class="text-3xl sm:text-4xl font-black text-zinc-900">${safeName}</h3>
-            </div>
-
-            ${bannerHTML}
-
-            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
-              <div class="w-full h-full deal-animate ${showFront ? 'poker-card-flipped' : ''}">
-                <div class="poker-card-inner">
-                  <div class="poker-card-face poker-card-back p-3 flex items-center justify-center">
-                    <div class="poker-card-back-inner w-full h-full rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center">
-                      <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-yellow-300 border-2 border-zinc-900 flex items-center justify-center text-2xl sm:text-3xl mb-2.5">🙈</div>
-                      <span class="text-sm sm:text-base font-black text-yellow-300">【${safeName}】的盲抽牌</span>
-                      <span class="text-[11px] sm:text-xs font-bold text-zinc-300 mt-1.5">蓋牌狀態・防偷看保護中</span>
-                    </div>
-                  </div>
-                  <div class="poker-card-face poker-card-front">
-                    ${buildStandardPokerCardHTML(t.rank, t.suitSymbol, t.isRed)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            ${controlsHTML}
+            <p class="text-xs sm:text-sm font-bold text-zinc-600">其他人記住分數後，按下面蓋牌把手機交給他！</p>
+            <button type="button" onclick="setOfflinePhase('guessing')" class="w-full py-4 rounded-2xl brutal-btn bg-yellow-300 text-zinc-900 font-black text-base cursor-pointer">
+              🫣 記住了！蓋牌交給【${escapeHtml(t.guesserName)}】猜分
+            </button>
           </div>
         `;
         return;
       }
 
-      // 3. 線下揭曉階段
-      if (phase === 'revealed') {
+      if (phase === 'guessing' && t) {
+        const guessBtns = Array.from({ length: 10 }, (_, i) => i + 1).map(n => `
+          <button type="button" onclick="selectOfflineGuess(${n})" class="py-3 rounded-xl brutal-btn font-num font-black text-base cursor-pointer ${offlineState.selectedGuess === n ? 'bg-yellow-300 text-zinc-900' : 'bg-white text-zinc-800'}">${n}</button>
+        `).join('');
+        stage.innerHTML = `
+          <div class="max-w-lg mx-auto text-center space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-300 border-2 border-zinc-900 text-xs font-black text-zinc-900">
+              輪到【${escapeHtml(t.guesserName)}】盲猜！
+            </span>
+            <div class="grid grid-cols-5 gap-2">${guessBtns}</div>
+            <button type="button" onclick="submitOfflineGuess()" class="w-full py-4 rounded-2xl brutal-btn bg-emerald-400 text-zinc-900 font-black text-base cursor-pointer">
+              ✅ 鎖定猜測並揭曉！
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (phase === 'revealed' && t) {
         const diff = Math.abs(t.rank - t.guessedScore);
         const isExact = diff === 0;
+        const reached = checkWinConditionReached(players, ct, cv);
         stage.innerHTML = `
-          <div class="max-w-xl mx-auto space-y-5 text-center">
-            <span class="inline-block px-3 py-1 rounded-full border-2 border-zinc-900 text-xs font-black ${isExact ? 'bg-yellow-300 text-zinc-900' : 'bg-sky-300 text-zinc-900'}">
-              ${isExact ? '🎯 神準完全猜中！' : '🎊 全場揭曉結果！'}
-            </span>
-            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">【${safeName}】的牌面結果</h3>
-
-            <div class="w-[196px] h-[276px] sm:w-[224px] sm:h-[316px] mx-auto perspective-stage select-none">
-              <div class="w-full h-full poker-card-flipped ${isExact ? 'exact-hit-pulse' : ''}">
-                <div class="poker-card-inner">
-                  <div class="poker-card-face poker-card-back"></div>
-                  <div class="poker-card-face poker-card-front">
-                    ${buildStandardPokerCardHTML(t.rank, t.suitSymbol, t.isRed)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
+          <div class="max-w-lg mx-auto text-center space-y-5">
+            <h3 class="text-2xl sm:text-3xl font-black text-zinc-900">🎉 答案揭曉！</h3>
             <div class="p-4 rounded-2xl border-2 border-zinc-900 space-y-1.5 ${isExact ? 'bg-yellow-300 text-zinc-900' : 'bg-[#fbf7ef] text-zinc-900'}">
               <div class="font-black text-base">
                 實際牌面：<strong class="font-num text-xl text-rose-600">${t.rank}</strong> 分 ｜ 猜測：<strong class="font-num text-xl text-sky-700">${t.guessedScore}</strong> 分
@@ -3102,17 +1185,47 @@
                 ${isExact ? `🔥 太神啦！誤差 0 分完全命中！` : `📊 誤差了 <span class="text-rose-600">${diff} 分</span>（已計入戰績榜）`}
               </p>
             </div>
-
-            <button type="button" onclick="setOfflinePhase('wheel')" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
-              🎡 回到幸運轉盤，抽下一位！
-            </button>
+            ${reached ? `
+              <button type="button" onclick="setOfflinePhase('game_over')" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-yellow-300 hover:bg-yellow-200 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+                🏆 已達結束門檻！查看最終結算排行榜
+              </button>
+            ` : `
+              <button type="button" onclick="setOfflinePhase('wheel')" class="w-full py-4 px-6 rounded-2xl brutal-btn bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-black text-base sm:text-lg cursor-pointer">
+                🎡 回到幸運轉盤，抽下一位！
+              </button>
+            `}
           </div>
         `;
       }
     }
 
-    // 啟動平台
-    initPlatform();
+    // ==================== 初始化 ====================
+    async function init() {
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          isDarkTheme = true;
+          document.body.classList.add('dark-theme');
+          document.getElementById('themeIcon').textContent = '☀️';
+        }
+      } catch (e) {}
+      loadOfflinePlayers();
+      renderOfflineLobbyPlayers();
+
+      try {
+        app = initializeApp(MY_FIREBASE_CONFIG);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+        document.getElementById('connDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+        document.getElementById('connText').textContent = '即時連線就緒';
+      } catch (e) {
+        document.getElementById('connDot').className = 'w-2 h-2 rounded-full bg-rose-500';
+        document.getElementById('connText').textContent = '離線模式';
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
